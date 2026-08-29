@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html class="light h-full" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Apuntes Jonsu — Canva & GoodNotes Studio A4</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Extensive Handwriting & Studygram Google Fonts Library -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Architects+Daughter&family=Caveat:wght@600;700&family=Covered+By+Your+Grace&family=Gaegu:wght@400;700&family=Gloria+Hallelujah&family=Indie+Flower&family=JetBrains+Mono:wght@400;600&family=Kalam:wght@400;700&family=Patrick+Hand&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Reenie+Beanie&family=Schoolbell&family=Shadows+Into+Light&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- html-to-image, html2canvas & jsPDF for 100% pixel-perfect high-res export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Tailwind Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#dbdad4",
+            "surface-container": "#f0eee8",
+            "surface-bright": "#fbf9f3",
+            "on-surface": "#1b1c19",
+            "inverse-surface": "#30312d",
+            "background": "#fbf9f3",
+            "primary": "#4e6148",
+            "primary-container": "#667a5f",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#f8fff0",
+            "secondary": "#8b4e3f",
+            "secondary-container": "#fdad9a",
+            "on-secondary-container": "#783f30",
+            "tertiary": "#814d57",
+            "tertiary-container": "#9d656f",
+            "surface-variant": "#e4e2dd",
+            "outline": "#747870",
+            "outline-variant": "#c4c8be",
+            "on-surface-variant": "#444841",
+            "error": "#ba1a1a",
+            "surface-container-lowest": "#ffffff"
+          },
+          fontFamily: {
+            "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "ui-button": ["Patrick Hand", "cursive"],
+            "label-caps": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-lg": ["Patrick Hand", "cursive"],
+            "body-md": ["Plus Jakarta Sans", "sans-serif"],
+            "display-hand": ["Patrick Hand", "cursive"],
+            "aesthetic": ["Patrick Hand", "cursive"],
+            "handwriting": ["Caveat", "cursive"],
+            "patrick": ["Patrick Hand", "cursive"],
+            "marker": ["Permanent Marker", "cursive"],
+            "kalam": ["Kalam", "cursive"],
+            "indie": ["Indie Flower", "cursive"],
+            "shadows": ["Shadows Into Light", "cursive"],
+            "architect": ["Architects Daughter", "cursive"],
+            "gloria": ["Gloria Hallelujah", "cursive"],
+            "schoolbell": ["Schoolbell", "cursive"],
+            "reenie": ["Reenie Beanie", "cursive"],
+            "covered": ["Covered By Your Grace", "cursive"],
+            "amatic": ["Amatic SC", "cursive"],
+            "gaegu": ["Gaegu", "cursive"],
+            "serif": ["Playfair Display", "serif"],
+            "mono": ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-surface-container text-on-surface h-screen overflow-hidden flex font-body-md select-none">
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- CANVA-STYLE LEFT RAIL & SLIDING DRAWER SYSTEM -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  
+  <!-- 1. SLIM ICON RAIL (72px) -->
+  <aside class="w-[72px] bg-[#1e2229] text-slate-300 flex flex-col items-center py-3 z-40 shrink-0 select-none shadow-xl border-r border-slate-700/60">
+    <!-- Brand Icon -->
+    <div class="w-10 h-10 rounded-2xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400 mb-3 shadow-sm" title="Apuntes Jonsu Studio">
+      <span class="material-symbols-outlined text-2xl">auto_stories</span>
+    </div>
+
+    <!-- Navigation Tabs (Canva Style) -->
+    <div class="flex flex-col gap-1 w-full px-1.5 overflow-y-auto">
+      <button class="canva-dock-btn active" data-tab="tab-designs" title="Auto-Diseños (Layout + Colores)">
+        <span class="material-symbols-outlined text-xl">auto_awesome</span>
+        <span>Auto-Diseño</span>
+      </button>
+
+      <button class="canva-dock-btn" data-tab="tab-layouts" title="Layouts (Solo Distribución Espacial)">
+        <span class="material-symbols-outlined text-xl">dashboard_customize</span>
+        <span>Layouts</span>
+      </button>
+
+      <button class="canva-dock-btn" data-tab="tab-elements" title="Cajas, Post-its, Tablas, Stickers">
+        <span class="material-symbols-outlined text-xl">category</span>
+        <span>Elementos</span>
+      </button>
+
+      <button class="canva-dock-btn" data-tab="tab-text" title="Títulos, Subtítulos, Párrafos, Fuentes">
+        <span class="material-symbols-outlined text-xl">text_fields</span>
+        <span>Texto</span>
+      </button>
+
+      <button class="canva-dock-btn" data-tab="tab-paste" title="Pegar Apunte o Resumen">
+        <span class="material-symbols-outlined text-xl text-primary">description</span>
+        <span>Pegar Texto</span>
+      </button>
+
+      <button class="canva-dock-btn" data-tab="tab-uploads" title="Subir Fotos, Polaroids, Autor">
+        <span class="material-symbols-outlined text-xl">cloud_upload</span>
+        <span>Subidas</span>
+      </button>
+
+      <button class="canva-dock-btn" data-tab="tab-styles" title="Temas de Color, Papel y Cuadrícula">
+        <span class="material-symbols-outlined text-xl">palette</span>
+        <span>Temas</span>
+      </button>
+
+      <button class="canva-dock-btn" data-tab="tab-draw" title="Dibujar a mano alzada">
+        <span class="material-symbols-outlined text-xl">brush</span>
+        <span>Dibujar</span>
+      </button>
+    </div>
+
+    <!-- Bottom Settings / Drive -->
+    <div class="mt-auto flex flex-col gap-1 w-full px-1.5 pt-2 border-t border-slate-700">
+      <button class="canva-dock-btn" data-tab="tab-drive" title="Google Drive y Archivos">
+        <span class="material-symbols-outlined text-xl text-emerald-400">cloud_done</span>
+        <span>Drive</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 2. SLIDING DRAWER PANEL (360px) -->
+  <aside id="canvaDrawer" class="w-[360px] bg-surface-bright border-r border-outline-variant flex flex-col z-30 shrink-0 shadow-2xl transition-all duration-200 select-none overflow-hidden">
+    
+    <!-- Drawer Header -->
+    <div class="p-3 border-b border-outline-variant/60 flex items-center justify-between bg-surface-container-low">
+      <h3 id="drawerTitle" class="font-bold text-sm text-on-surface flex items-center gap-1.5 font-sans">
+        <span class="material-symbols-outlined text-secondary text-lg">auto_awesome</span>
+        <span>Auto-Diseños (18 Estilos con Vista Previa)</span>
+      </h3>
+      <button id="closeDrawerBtn" class="w-7 h-7 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant text-sm" title="Ocultar panel">
+        <span class="material-symbols-outlined text-base">chevron_left</span>
+      </button>
+    </div>
+
+    <!-- Drawer Content Scroll Area -->
+    <div class="flex-1 overflow-y-auto p-3 space-y-3 font-sans">
+      
+      <!-- TAB 1: AUTO-DISEÑOS (LAYOUT + COLORES COMPLETOS CON VISTA PREVIA) -->
+      <div id="tab-designs" class="drawer-tab-pane space-y-2">
+        <div class="p-2.5 bg-blue-50/80 rounded-xl border border-blue-200 text-[11px] text-blue-900 leading-snug flex items-start gap-1.5">
+          <span class="material-symbols-outlined text-blue-600 text-base shrink-0">palette</span>
+          <span>Aplica una combinación completa de encabezado caligráfico, paleta de colores, cajas y cuadrícula.</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2" id="drawerDesignsList">
+          <!-- Populated by JS with live mockup cards -->
+        </div>
+      </div>
+
+      <!-- TAB 2: LAYOUTS (DISTRIBUCIONES ESPACIALES PURAS) -->
+      <div id="tab-layouts" class="drawer-tab-pane hidden space-y-2">
+        <div class="p-2.5 bg-emerald-50/80 rounded-xl border border-emerald-200 text-[11px] text-emerald-900 leading-snug flex items-start gap-1.5">
+          <span class="material-symbols-outlined text-emerald-600 text-base shrink-0">dashboard_customize</span>
+          <span>Cambia la distribución estructural de las cajas sin alterar tus colores ni tu contenido.</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2" id="drawerLayoutsList">
+          <!-- Populated by JS with wireframe diagrams -->
+        </div>
+      </div>
+
+      <!-- TAB 3: ELEMENTOS & COMPONENTES -->
+      <div id="tab-elements" class="drawer-tab-pane hidden space-y-3">
+        <!-- Containers & Shapes -->
+        <div>
+          <h4 class="text-xs font-bold text-on-surface uppercase mb-1.5 flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm text-primary">view_quilt</span> Contenedores & Cajas
+          </h4>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button class="add-element-btn p-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant text-left hover:scale-102 transition-transform" data-type="box-white">
+              <div class="text-xs font-bold text-on-surface flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm text-primary">check_box_outline_blank</span> Cuadro Pastel
+              </div>
+              <div class="text-[10px] text-on-surface-variant">Borde suave y sombra</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-amber-50 border border-amber-300 text-left hover:scale-102 transition-transform" data-type="postit-yellow">
+              <div class="text-xs font-bold text-amber-950 flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm text-amber-700">sticky_note_2</span> Post-it Amarillo
+              </div>
+              <div class="text-[10px] text-amber-800">Nota adhesiva de estudio</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-purple-50 border border-purple-200 text-left hover:scale-102 transition-transform" data-type="postit-purple">
+              <div class="text-xs font-bold text-purple-950 flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm text-purple-700">note_alt</span> Post-it Lavanda
+              </div>
+              <div class="text-[10px] text-purple-800">Notas clave / Examen</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-rose-50 border border-rose-200 text-left hover:scale-102 transition-transform" data-type="polaroid">
+              <div class="text-xs font-bold text-rose-950 flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm text-rose-700">photo_camera</span> Marco Polaroid
+              </div>
+              <div class="text-[10px] text-rose-800">Para autor o portada</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tables & Diagrams -->
+        <div>
+          <h4 class="text-xs font-bold text-on-surface uppercase mb-1.5 flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm text-secondary">table_chart</span> Estructuras de Estudio
+          </h4>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button class="add-element-btn p-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant text-left hover:scale-102 transition-transform" data-type="table-matrix">
+              <div class="text-xs font-bold text-on-surface flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">table_rows</span> Tabla Comparativa
+              </div>
+              <div class="text-[10px] text-on-surface-variant">3 columnas ordenadas</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant text-left hover:scale-102 transition-transform" data-type="mindmap-node">
+              <div class="text-xs font-bold text-on-surface flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">hub</span> Mapa Mental
+              </div>
+              <div class="text-[10px] text-on-surface-variant">Nodo central con ramas</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: TEXTO & TIPOGRAFÍA (CATÁLOGO DE FUENTES Y TÍTULOS GOODNOTES) -->
+      <div id="tab-text" class="drawer-tab-pane hidden space-y-3">
+        <!-- GoodNotes Title Styles (Recreated from User References) -->
+        <div class="space-y-1.5">
+          <h4 class="text-xs font-bold text-on-surface uppercase flex items-center justify-between">
+            <span>✨ Títulos GoodNotes & Studygram</span>
+          </h4>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button class="add-element-btn p-2 rounded-xl bg-sky-50 border border-sky-300 text-left hover:scale-102 transition-transform" data-type="title-bubble-3d">
+              <div class="text-xs font-bold text-sky-900 font-patrick">Bubble 3D Celeste</div>
+              <div class="text-[9px] text-sky-700">Con relieve y sombra 3D</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-slate-100 border border-slate-300 text-left hover:scale-102 transition-transform" data-type="title-confetti">
+              <div class="text-xs font-bold text-slate-900 font-caveat text-sm">Confeti Brush</div>
+              <div class="text-[9px] text-slate-700">Calligraphy con fondo circular</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-amber-50 border border-amber-300 text-left hover:scale-102 transition-transform" data-type="title-circles">
+              <div class="text-xs font-bold text-amber-950 font-patrick">Letras en Círculos</div>
+              <div class="text-[9px] text-amber-800">Discos "B O N I T O"</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-rose-50 border border-rose-300 text-left hover:scale-102 transition-transform" data-type="title-bubble-collage">
+              <div class="text-xs font-bold text-rose-950 font-patrick">Pastel Collage</div>
+              <div class="text-[9px] text-rose-800">Círculos multicolor suaves</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-orange-50 border border-orange-300 text-left hover:scale-102 transition-transform" data-type="title-terracotta">
+              <div class="text-xs font-bold text-orange-950 font-patrick">Terracotta Estrellas</div>
+              <div class="text-[9px] text-orange-800">Tono café con destellos</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-amber-100/70 border border-amber-400 text-left hover:scale-102 transition-transform" data-type="title-retro-badge">
+              <div class="text-xs font-bold text-amber-950 font-sans text-[11px]">Retro Badge + Puntos</div>
+              <div class="text-[9px] text-amber-900">Pill con paleta de color</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-purple-50 border border-purple-300 text-left hover:scale-102 transition-transform" data-type="title-stripes">
+              <div class="text-xs font-bold text-purple-950 font-caveat text-sm">Pastel Highlighter</div>
+              <div class="text-[9px] text-purple-800">Franjas de resaltador suave</div>
+            </button>
+            <button class="add-element-btn p-2 rounded-xl bg-yellow-50 border border-yellow-300 text-left hover:scale-102 transition-transform" data-type="title-tag">
+              <div class="text-xs font-bold text-yellow-950 font-patrick">Etiqueta Tag</div>
+              <div class="text-[9px] text-yellow-800">Boleto / Etiqueta con ojal</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Text Insertion -->
+        <div class="space-y-1.5 pt-2 border-t border-outline-variant/60">
+          <h4 class="text-xs font-bold text-on-surface uppercase">Insertar Bloques Básicos</h4>
+          <button class="add-element-btn w-full p-2.5 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant text-left hover:scale-102 transition-transform font-patrick text-xl font-bold text-amber-950" data-type="text-title">
+            + Título Grande
+          </button>
+          <button class="add-element-btn w-full p-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant text-left hover:scale-102 transition-transform font-sans text-xs font-bold text-rose-800" data-type="text-subtitle">
+            + Subtítulo con Marcador
+          </button>
+          <button class="add-element-btn w-full p-2 rounded-xl bg-surface-container hover:bg-surface-container-high border border-outline-variant text-left hover:scale-102 transition-transform font-caveat text-base text-slate-800" data-type="text-paragraph">
+            + Párrafo Manuscrito
+          </button>
+        </div>
+
+        <!-- Typography Library (Visual previews for all fonts) -->
+        <div class="pt-2 border-t border-outline-variant/60">
+          <h4 class="text-xs font-bold text-on-surface uppercase mb-1.5 flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm text-blue-600">font_download</span> Catálogo de Fuentes Manuscritas
+          </h4>
+          <div class="grid grid-cols-1 gap-1.5 max-h-52 overflow-y-auto pr-1" id="drawerFontLibraryList">
+            <!-- Populated by JS with live visual font samples -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: PEGAR TEXTO / MAQUETADOR DE APUNTES -->
+      <div id="tab-paste" class="drawer-tab-pane hidden space-y-3">
+        <div class="p-3 bg-surface-container rounded-2xl border border-outline-variant text-on-surface space-y-1 shadow-xs">
+          <h4 class="text-xs font-bold font-sans uppercase flex items-center gap-1.5 text-primary">
+            <span class="material-symbols-outlined text-base">auto_fix_high</span>
+            <span>Maquetador de Apuntes</span>
+          </h4>
+          <p class="text-[11px] text-on-surface-variant leading-relaxed">
+            Pega aquí cualquier apunte, resumen o texto para maquetarlo automáticamente en hojas A4 con diseño aesthetic.
+          </p>
+        </div>
+
+        <!-- Textarea input -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="rawTextInput" class="text-xs font-bold text-on-surface font-sans uppercase flex items-center gap-1">
+              <span class="material-symbols-outlined text-sm text-primary">edit_note</span> Tu Texto / Apunte:
+            </label>
+            <div class="flex items-center gap-2">
+              <button id="loadSampleNoteBtn" class="text-[10px] text-primary hover:underline font-bold">Cargar Ejemplo</button>
+              <span class="text-outline-variant">•</span>
+              <button id="clearRawTextBtn" class="text-[10px] text-on-surface-variant hover:text-error">Borrar</button>
+            </div>
+          </div>
+          <textarea id="rawTextInput" class="w-full h-64 p-3 rounded-xl bg-surface-container border border-outline-variant text-xs font-sans text-on-surface focus:outline-none focus:border-primary resize-none placeholder:text-on-surface-variant/60 leading-relaxed shadow-xs" placeholder="Pega aquí cualquier texto de estudio (con títulos, viñetas o párrafos)..."></textarea>
+          
+          <div class="pt-1">
+            <button id="generateAiNoteBtn" class="w-full bg-primary hover:bg-primary-container text-on-primary rounded-xl py-3 font-ui-button text-sm font-bold shadow-md active:scale-98 transition-all flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-lg">auto_fix_high</span>
+              <span>⚡ Diseñar Apunte en Hoja A4</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: SUBIDAS / FOTOS -->
+      <div id="tab-uploads" class="drawer-tab-pane hidden space-y-3">
+        <p class="text-[11px] text-on-surface-variant leading-snug">
+          Inserta fotos de autor, portadas de obras, fotos polaroid o diagramas.
+        </p>
+
+        <!-- Upload Mode 1: Transparent PNG / Sticker Mode -->
+        <label class="w-full p-3.5 rounded-2xl border-2 border-dashed border-purple-500/60 bg-purple-50/60 hover:bg-purple-100/70 flex items-center gap-3 cursor-pointer transition-all shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+            <span class="material-symbols-outlined text-2xl">auto_fix_high</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-xs text-purple-950 font-sans flex items-center gap-1">
+              <span>Subir PNG Transparente</span>
+              <span class="text-[9px] bg-purple-200 text-purple-800 font-extrabold px-1.5 py-0.2 rounded-full uppercase">Sticker</span>
+            </div>
+            <div class="text-[10px] text-purple-700">Sin marco blanco, sin fondo (recorte puro)</div>
+          </div>
+          <input type="file" id="sideImagePngStickerInput" accept="image/png,image/webp,image/*" class="hidden" />
+        </label>
+
+        <!-- Upload Mode 2: Framed Polaroid / Study Card Mode -->
+        <label class="w-full p-3.5 rounded-2xl border-2 border-dashed border-primary/50 bg-primary/5 hover:bg-primary/10 flex items-center gap-3 cursor-pointer transition-all shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-xs">
+            <span class="material-symbols-outlined text-2xl">photo_album</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-xs text-primary font-sans flex items-center gap-1">
+              <span>Subir Foto con Marco</span>
+              <span class="text-[9px] bg-emerald-100 text-emerald-800 font-extrabold px-1.5 py-0.2 rounded-full uppercase">Polaroid</span>
+            </div>
+            <div class="text-[10px] text-on-surface-variant">Con borde blanco, sombra y pie de foto</div>
+          </div>
+          <input type="file" id="sideImagePolaroidInput" accept="image/*" class="hidden" />
+        </label>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button class="add-element-btn p-2.5 rounded-xl bg-surface-container border border-outline-variant text-center hover:scale-102 transition-transform flex flex-col items-center gap-1" data-type="slot-author">
+            <span class="material-symbols-outlined text-2xl text-secondary">account_box</span>
+            <div class="font-bold text-xs text-on-surface">Slot Autor</div>
+            <div class="text-[9px] text-on-surface-variant">Foto / Busto</div>
+          </button>
+          <button class="add-element-btn p-2.5 rounded-xl bg-surface-container border border-outline-variant text-center hover:scale-102 transition-transform flex flex-col items-center gap-1" data-type="slot-cover">
+            <span class="material-symbols-outlined text-2xl text-primary">auto_stories</span>
+            <div class="font-bold text-xs text-on-surface">Slot Portada</div>
+            <div class="text-[9px] text-on-surface-variant">Portada del Libro</div>
+          </button>
+        </div>
+
+        <!-- Uploaded Images Gallery (Canva style) -->
+        <div id="uploadedGallerySection" class="pt-2 border-t border-outline-variant/60 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-on-surface font-sans uppercase flex items-center gap-1">
+              <span class="material-symbols-outlined text-sm text-primary">photo_library</span> Tus Fotos Subidas
+            </h4>
+            <span id="uploadedCountBadge" class="text-[10px] text-on-surface-variant font-bold">0 fotos</span>
+          </div>
+          <div id="uploadedImagesGallery" class="grid grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
+            <div id="noUploadsPlaceholder" class="col-span-2 py-4 text-center text-on-surface-variant text-[11px]">
+              No has subido fotos aún. Sube una desde tu PC arriba.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: TEMAS DE COLOR & PAPEL -->
+      <div id="tab-styles" class="drawer-tab-pane hidden space-y-3">
+        <!-- Grid Size (0.5cm, 0.6cm, 0.7cm) -->
+        <div>
+          <h4 class="text-xs font-bold text-on-surface uppercase mb-1.5 flex items-center justify-between">
+            <span>Tamaño de Cuadro</span>
+          </h4>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button class="grid-mode-btn py-1.5 px-1 rounded-xl border-2 font-bold text-xs text-center transition-all" data-grid="05">
+              0.5 cm
+            </button>
+            <button class="grid-mode-btn py-1.5 px-1 rounded-xl border-2 font-bold text-xs text-center transition-all active border-primary bg-primary/10 text-primary" data-grid="06">
+              0.6 cm
+            </button>
+            <button class="grid-mode-btn py-1.5 px-1 rounded-xl border-2 font-bold text-xs text-center transition-all" data-grid="07">
+              0.7 cm
+            </button>
+          </div>
+        </div>
+
+        <!-- Paper Patterns -->
+        <div>
+          <h4 class="text-xs font-bold text-on-surface uppercase mb-1.5">Patrón de Papel</h4>
+          <div class="grid grid-cols-2 gap-1.5" id="drawerPatternsList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Color Themes -->
+        <div>
+          <h4 class="text-xs font-bold text-on-surface uppercase mb-1.5">Paletas de Color (Solo Colores)</h4>
+          <div class="grid grid-cols-2 gap-1.5" id="drawerThemesList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: DIBUJAR -->
+      <div id="tab-draw" class="drawer-tab-pane hidden space-y-3">
+        <p class="text-[11px] text-on-surface-variant leading-snug">
+          Herramientas de trazo a mano alzada con tinta digital GoodNotes.
+        </p>
+
+        <div class="space-y-2">
+          <button id="drawerToggleDrawBtn" class="w-full py-2 bg-primary hover:bg-primary-container text-on-primary font-bold text-xs rounded-xl shadow-xs transition-all flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-base">brush</span>
+            <span>Activar Modo Lápiz / Tinta</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 8: GOOGLE DRIVE -->
+      <div id="tab-drive" class="drawer-tab-pane hidden space-y-3">
+        <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-200">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-950 mb-1">
+            <span class="material-symbols-outlined text-base text-emerald-600">cloud_done</span>
+            <span>Sincronización con Google Drive</span>
+          </div>
+          <p class="text-[11px] text-emerald-800 leading-snug">
+            Guarda tus cuadernos en formato .jonsu o expórtalos en PDF directamente.
+          </p>
+        </div>
+
+        <div class="space-y-1.5">
+          <button id="sidebarExportDriveBtn" class="w-full py-2 bg-surface-container hover:bg-surface-container-high border border-outline-variant font-bold text-xs text-on-surface rounded-xl flex items-center justify-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base text-primary">upload</span>
+            <span>Guardar Archivo en Drive (.jonsu)</span>
+          </button>
+          <button id="sidebarImportDriveBtn" class="w-full py-2 bg-surface-container hover:bg-surface-container-high border border-outline-variant font-bold text-xs text-on-surface rounded-xl flex items-center justify-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base text-primary">download</span>
+            <span>Cargar Archivo de Drive (.jonsu)</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <!-- CENTER CANVA WORKSPACE (Top Bar + Main A4 Viewport) -->
+  <!-- ══════════════════════════════════════════════════════════════════ -->
+  <div class="flex-1 flex flex-col h-full bg-[#bfbcb2] relative overflow-hidden">
+    
+    <!-- 1. TOP HEADER (CANVA APP BAR) -->
+    <header class="bg-surface-bright border-b border-outline-variant shadow-xs z-20 sticky top-0 font-sans flex flex-col select-none">
+      
+      <!-- Top Row: Project Title & Global Canvas Controls -->
+      <div class="flex justify-between items-center px-3 py-1.5 border-b border-outline-variant/50">
+        <!-- Left: Project Name & Undo/Redo Buttons -->
+        <div class="flex items-center gap-2">
+          <button id="toggleDrawerBtn" class="w-8 h-8 rounded-xl bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface border border-outline-variant/60 shadow-xs" title="Alternar panel lateral">
+            <span class="material-symbols-outlined text-lg">menu</span>
+          </button>
+
+          <div class="flex items-center gap-1">
+            <input id="noteTitleInput" type="text" value="Edipo Rey — Análisis Literario" class="font-bold text-xs text-on-surface bg-transparent hover:bg-surface-container px-2 py-0.5 rounded-lg border-transparent focus:border-primary focus:bg-surface-bright outline-none cursor-text max-w-xs transition-colors" title="Clic para renombrar apunte" />
+            <span class="text-[10px] text-on-surface-variant/70 font-mono">A4</span>
+          </div>
+
+          <!-- Undo / Redo Buttons (Ctrl+Z / Ctrl+Y) -->
+          <div class="flex items-center bg-surface-container p-0.5 rounded-xl border border-outline-variant/70 text-xs shadow-xs ml-1">
+            <button id="btnUndo" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-surface-bright text-on-surface transition-all active:scale-90 disabled:opacity-30 disabled:pointer-events-none" title="Deshacer (Ctrl + Z)">
+              <span class="material-symbols-outlined text-base">undo</span>
+            </button>
+            <button id="btnRedo" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-surface-bright text-on-surface transition-all active:scale-90 disabled:opacity-30 disabled:pointer-events-none" title="Rehacer (Ctrl + Y / Ctrl + Shift + Z)">
+              <span class="material-symbols-outlined text-base">redo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center: Sheet Setup (Cuadrícula, Orientación, + Hoja) -->
+        <div class="flex items-center gap-1.5">
+          <!-- Grid Size Quick Selector -->
+          <div class="flex items-center gap-1 bg-surface-container py-0.5 px-2 rounded-xl border border-outline-variant/70 text-xs">
+            <span class="font-bold text-[9px] text-on-surface-variant uppercase">CUADRO:</span>
+            <select id="topGridSizeSelector" class="bg-surface-bright text-on-surface font-bold text-xs rounded-lg px-1 py-0.5 border border-outline-variant outline-none cursor-pointer">
+              <option value="05">0.5 cm</option>
+              <option value="06" selected>0.6 cm</option>
+              <option value="07">0.7 cm</option>
+            </select>
+          </div>
+
+          <!-- Orientation Toggle -->
+          <div class="flex items-center bg-surface-container p-0.5 rounded-xl border border-outline-variant/70 text-xs font-bold">
+            <button id="btnLayoutVertical" class="px-2 py-0.5 rounded-lg bg-primary text-on-primary shadow-xs flex items-center gap-0.5" title="Vertical (794×1123px)">
+              <span class="material-symbols-outlined text-xs">stay_current_portrait</span> <span>Vertical</span>
+            </button>
+            <button id="btnLayoutHorizontal" class="px-2 py-0.5 rounded-lg text-on-surface-variant hover:text-on-surface flex items-center gap-0.5" title="Horizontal (1123×794px)">
+              <span class="material-symbols-outlined text-xs">stay_current_landscape</span> <span>Horizontal</span>
+            </button>
+          </div>
+
+          <!-- + Add Page -->
+          <button id="topAddPageBtn" class="bg-surface-container hover:bg-surface-container-high text-primary border border-outline-variant font-bold text-xs rounded-xl px-2.5 py-1 flex items-center gap-1 shadow-xs transition-all active:scale-95">
+            <span class="material-symbols-outlined text-sm">note_add</span>
+            <span>+ Página</span>
+          </button>
+        </div>
+
+        <!-- Right: Zoom & Export Controls -->
+        <div class="flex items-center gap-1.5">
+          <!-- Zoom Controls -->
+          <div class="flex items-center bg-surface-container p-0.5 rounded-xl border border-outline-variant/70 text-xs shadow-xs">
+            <button id="btnZoomOut" class="w-6 h-6 flex items-center justify-center rounded-lg bg-surface-bright hover:bg-surface-container-high text-on-surface font-bold transition-transform active:scale-90" title="Alejar">
+              <span class="material-symbols-outlined text-xs">remove</span>
+            </button>
+            
+            <select id="topZoomSelector" class="bg-transparent text-on-surface font-bold text-xs px-1 outline-none cursor-pointer border-none">
+              <option value="fit" selected>Ajustar</option>
+              <option value="0.5">50%</option>
+              <option value="0.65">65%</option>
+              <option value="0.75">75%</option>
+              <option value="0.85">85%</option>
+              <option value="1.0">100%</option>
+              <option value="1.25">125%</option>
+            </select>
+
+            <button id="btnZoomIn" class="w-6 h-6 flex items-center justify-center rounded-lg bg-surface-bright hover:bg-surface-container-high text-on-surface font-bold transition-transform active:scale-90" title="Acercar">
+              <span class="material-symbols-outlined text-xs">add</span>
+            </button>
+
+            <button id="btnZoomFit" class="px-1.5 py-0.5 ml-0.5 rounded-lg bg-primary/10 hover:bg-primary hover:text-white text-primary font-bold text-[10px] transition-colors flex items-center gap-0.5" title="Ver todo">
+              <span class="material-symbols-outlined text-xs">fit_screen</span>
+            </button>
+          </div>
+
+          <!-- Export Dropdown -->
+          <div class="relative">
+            <button id="exportMenuBtn" class="bg-primary hover:bg-primary-container text-on-primary font-bold text-xs rounded-xl px-3 py-1 flex items-center gap-1 shadow-sm transition-all active:scale-95">
+              <span class="material-symbols-outlined text-sm">download</span>
+              <span>Exportar / Imprimir</span>
+            </button>
+            <div id="exportDropdown" class="hidden absolute right-0 mt-1 w-56 bg-surface-bright rounded-2xl shadow-xl border border-outline-variant py-2 z-50 text-xs font-sans">
+              <button id="exportPrintBtn" class="w-full text-left px-3.5 py-2 hover:bg-emerald-50 flex items-center gap-2 font-bold text-emerald-800 border-b border-outline-variant/40">
+                <span class="material-symbols-outlined text-base text-emerald-600">print</span> 🖨️ Imprimir / PDF Vectorial (0 Desfase)
+              </button>
+              <button id="exportPdfBtn" class="w-full text-left px-3.5 py-2 hover:bg-surface-container-high flex items-center gap-2 font-bold text-secondary">
+                <span class="material-symbols-outlined text-base">picture_as_pdf</span> Guardar PDF (A4 Imagen)
+              </button>
+              <button id="exportPngBtn" class="w-full text-left px-3.5 py-2 hover:bg-surface-container-high flex items-center gap-2 font-bold text-primary">
+                <span class="material-symbols-outlined text-base">image</span> Descargar Imagen HD (PNG)
+              </button>
+              <button id="exportDriveDirectBtn" class="w-full text-left px-3.5 py-2 hover:bg-surface-container-high flex items-center gap-2 font-bold text-amber-800">
+                <span class="material-symbols-outlined text-base">cloud_upload</span> Guardar en Drive
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: 3-Mode Action Mini-Section [ MOVER | EDITAR | RESALTAR ] -->
+      <div id="canvaContextToolbar" class="flex items-center justify-between px-3 py-1 bg-surface-container-lowest text-xs overflow-x-auto min-h-[42px] gap-2">
+        
+        <!-- Left: 3-Mode Action Capsule Switcher -->
+        <div class="flex items-center bg-surface-container p-0.5 rounded-xl border border-outline-variant/80 shrink-0">
+          <button id="modeBtnMove" class="action-mode-btn px-2.5 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-bold text-xs flex items-center gap-1 transition-all" data-mode="move" title="Modo Mover: Arrastre libre, posición y capas">
+            <span class="material-symbols-outlined text-sm">pan_tool</span>
+            <span>Mover</span>
+          </button>
+          <button id="modeBtnEdit" class="action-mode-btn active px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs flex items-center gap-1 shadow-xs transition-all" data-mode="edit" title="Modo Editar: Tipografía, fuentes, tamaño y formato">
+            <span class="material-symbols-outlined text-sm">edit_note</span>
+            <span>Editar</span>
+          </button>
+          <button id="modeBtnHighlight" class="action-mode-btn px-2.5 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-bold text-xs flex items-center gap-1 transition-all" data-mode="highlight" title="Modo Resaltar: Marcadores pastel y borrador">
+            <span class="material-symbols-outlined text-sm">border_color</span>
+            <span>Resaltar</span>
+          </button>
+        </div>
+
+        <!-- Center Dynamic Property Sets -->
+        <div class="flex items-center gap-1.5 flex-1 overflow-x-auto min-w-0">
+          
+          <!-- SET 1: EDIT MODE CONTROLS (Active by Default) -->
+          <div id="propSetEdit" class="flex items-center gap-1.5 flex-wrap">
+            <!-- Target Scope: Where to apply font -->
+            <div class="flex items-center gap-1 bg-surface-container rounded-lg px-2 py-0.5 border border-outline-variant">
+              <span class="text-[10px] font-bold text-on-surface-variant uppercase">Aplicar a:</span>
+              <select id="ctxFontScope" class="bg-transparent text-blue-900 font-bold text-xs outline-none cursor-pointer">
+                <option value="selection">Selección / Palabras</option>
+                <option value="element" selected>Elemento Activo</option>
+                <option value="titles">Títulos Principales (H1)</option>
+                <option value="subtitles">Subtítulos (H2/H3)</option>
+                <option value="body">Cuerpo / Párrafos</option>
+                <option value="all">Todo el Apunte</option>
+              </select>
+            </div>
+
+            <!-- Font Family with Live Inline CSS previews -->
+            <div class="flex items-center gap-1 bg-surface-container rounded-lg px-1.5 py-0.5 border border-outline-variant">
+              <span class="material-symbols-outlined text-xs text-on-surface-variant">text_format</span>
+              <select id="ctxFontFamily" class="bg-transparent text-on-surface font-bold text-xs outline-none cursor-pointer">
+                <optgroup label="Estilo Manuscrito / Handwriting">
+                  <option value="'Patrick Hand', cursive" selected style="font-family: 'Patrick Hand', cursive;">Patrick Hand (Estilo Apuntes)</option>
+                  <option value="'Permanent Marker', cursive" style="font-family: 'Permanent Marker', cursive;">Permanent Marker (Rotulador)</option>
+                  <option value="'Caveat', cursive" style="font-family: 'Caveat', cursive;">Caveat (Cursiva Fluida)</option>
+                  <option value="'Kalam', cursive" style="font-family: 'Kalam', cursive;">Kalam (Pluma Fina)</option>
+                  <option value="'Indie Flower', cursive" style="font-family: 'Indie Flower', cursive;">Indie Flower (Estético)</option>
+                  <option value="'Shadows Into Light', cursive" style="font-family: 'Shadows Into Light', cursive;">Shadows Into Light (Ligera)</option>
+                  <option value="'Architects Daughter', cursive" style="font-family: 'Architects Daughter', cursive;">Architects Daughter (Técnico)</option>
+                  <option value="'Gloria Hallelujah', cursive" style="font-family: 'Gloria Hallelujah', cursive;">Gloria Hallelujah (Pizarra)</option>
+                  <option value="'Schoolbell', cursive" style="font-family: 'Schoolbell', cursive;">Schoolbell (Cuaderno)</option>
+                  <option value="'Reenie Beanie', cursive" style="font-family: 'Reenie Beanie', cursive;">Reenie Beanie (Fina Rápida)</option>
+                  <option value="'Covered By Your Grace', cursive" style="font-family: 'Covered By Your Grace', cursive;">Covered By Your Grace</option>
+                  <option value="'Amatic SC', cursive" style="font-family: 'Amatic SC', cursive;">Amatic SC (Mayúsculas Altas)</option>
+                  <option value="'Gaegu', cursive" style="font-family: 'Gaegu', cursive;">Gaegu (Kawaii Redondeada)</option>
+                </optgroup>
+                <optgroup label="Estilo Imprenta & Editorial">
+                  <option value="'Plus Jakarta Sans', sans-serif" style="font-family: 'Plus Jakarta Sans', sans-serif;">Plus Jakarta Sans (Imprenta Moderna)</option>
+                  <option value="'Playfair Display', serif" style="font-family: 'Playfair Display', serif;">Playfair Display (Editorial Serif)</option>
+                  <option value="'JetBrains Mono', monospace" style="font-family: 'JetBrains Mono', monospace;">JetBrains Mono (Código / Técnico)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- Font Size Micro Controls -->
+            <div class="flex items-center bg-surface-container rounded-lg border border-outline-variant p-0.5">
+              <button id="ctxFontDown" class="w-5 h-5 flex items-center justify-center font-bold text-on-surface hover:bg-surface-container-high rounded" title="Reducir letra">-</button>
+              <span id="ctxFontSizeDisplay" class="px-1.5 font-mono font-bold text-[11px]">16px</span>
+              <button id="ctxFontUp" class="w-5 h-5 flex items-center justify-center font-bold text-on-surface hover:bg-surface-container-high rounded" title="Aumentar letra">+</button>
+            </div>
+
+            <!-- Color Swatches -->
+            <div class="flex items-center gap-1 pl-1 border-l border-outline-variant" title="Color de texto">
+              <button class="ctx-color-swatch w-4 h-4 rounded-full bg-[#0f172a] border border-white" data-color="#0f172a" title="Negro tinta"></button>
+              <button class="ctx-color-swatch w-4 h-4 rounded-full bg-[#881337] border border-white" data-color="#881337" title="Vino / Rosa"></button>
+              <button class="ctx-color-swatch w-4 h-4 rounded-full bg-[#14532d] border border-white" data-color="#14532d" title="Verde salvia"></button>
+              <button class="ctx-color-swatch w-4 h-4 rounded-full bg-[#0c4a6e] border border-white" data-color="#0c4a6e" title="Azul marino"></button>
+              <button class="ctx-color-swatch w-4 h-4 rounded-full bg-[#713f12] border border-white" data-color="#713f12" title="Café / Ámbar"></button>
+            </div>
+          </div>
+
+          <!-- SET 2: MOVE MODE CONTROLS -->
+          <div id="propSetMove" class="hidden flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-bold text-primary flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs">drag_pan</span> Arrastra entre hojas o usa los botones:
+            </span>
+            <button id="ctxMoveToPrevPageBtn" class="px-2 py-0.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant font-bold text-xs flex items-center gap-1" title="Pasar a la hoja anterior">
+              <span class="material-symbols-outlined text-xs">arrow_upward</span> A Hoja Anterior
+            </button>
+            <button id="ctxMoveToNextPageBtn" class="px-2 py-0.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant font-bold text-xs flex items-center gap-1" title="Pasar a la hoja siguiente">
+              <span class="material-symbols-outlined text-xs">arrow_downward</span> A Hoja Siguiente
+            </button>
+            <button id="ctxBringForwardBtn" class="px-2 py-0.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant font-bold text-xs flex items-center gap-1" title="Traer al frente">
+              <span class="material-symbols-outlined text-xs">flip_to_front</span> Traer al frente
+            </button>
+            <button id="ctxSendBackwardBtn" class="px-2 py-0.5 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant font-bold text-xs flex items-center gap-1" title="Enviar al fondo">
+              <span class="material-symbols-outlined text-xs">flip_to_back</span> Enviar al fondo
+            </button>
+            <!-- Box Background Style -->
+            <select id="ctxBoxStyle" class="bg-surface-container text-on-surface font-bold text-xs rounded-lg px-2 py-0.5 border border-outline-variant outline-none cursor-pointer ml-1">
+              <option value="direct">Fondo: En Cuadrícula</option>
+              <option value="cards">Fondo: Caja Blanca</option>
+            </select>
+          </div>
+
+          <!-- SET 3: HIGHLIGHT MODE CONTROLS -->
+          <div id="propSetHighlight" class="hidden flex items-center gap-1.5 flex-wrap">
+            <span class="text-[10px] font-bold text-amber-900 flex items-center gap-0.5">
+              <span class="material-symbols-outlined text-xs">brush</span> Marcadores Pastel:
+            </span>
+            <button class="ctx-highlight-swatch w-5 h-5 rounded-md bg-[#fde047] border border-white shadow-xs hover:scale-110 transition-transform" data-hl="#fde047" title="Resaltar Amarillo"></button>
+            <button class="ctx-highlight-swatch w-5 h-5 rounded-md bg-[#f472b6] border border-white shadow-xs hover:scale-110 transition-transform" data-hl="#f472b6" title="Resaltar Rosa"></button>
+            <button class="ctx-highlight-swatch w-5 h-5 rounded-md bg-[#6ee7b7] border border-white shadow-xs hover:scale-110 transition-transform" data-hl="#6ee7b7" title="Resaltar Menta"></button>
+            <button class="ctx-highlight-swatch w-5 h-5 rounded-md bg-[#c084fc] border border-white shadow-xs hover:scale-110 transition-transform" data-hl="#c084fc" title="Resaltar Lila"></button>
+            <button class="ctx-highlight-swatch w-5 h-5 rounded-md bg-[#7dd3fc] border border-white shadow-xs hover:scale-110 transition-transform" data-hl="#7dd3fc" title="Resaltar Celeste"></button>
+            <button class="ctx-highlight-swatch w-5 h-5 rounded-md bg-[#fdba74] border border-white shadow-xs hover:scale-110 transition-transform" data-hl="#fdba74" title="Resaltar Naranja"></button>
+            
+            <button id="ctxClearHighlightBtn" class="px-2 py-0.5 ml-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs flex items-center gap-1 border border-red-200" title="Quitar resaltado del texto seleccionado">
+              <span class="material-symbols-outlined text-xs">format_clear</span> Quitar Resaltado
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right: Opacity Control & Action Buttons (Duplicate, Delete) -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Opacity / Transparencia Slider (Canva Style) -->
+          <div id="ctxOpacityControl" class="flex items-center gap-1.5 bg-surface-container rounded-lg px-2 py-0.5 border border-outline-variant shadow-2xs" title="Ajustar transparencia del elemento o imagen seleccionada">
+            <span class="material-symbols-outlined text-xs text-primary">opacity</span>
+            <span class="text-[10px] font-bold text-on-surface-variant uppercase">Opacidad:</span>
+            <input type="range" id="ctxOpacitySlider" min="10" max="100" value="100" class="w-16 h-1.5 bg-outline-variant rounded-lg appearance-none cursor-pointer accent-primary" />
+            <span id="ctxOpacityValue" class="text-[10px] font-bold text-on-surface font-mono min-w-[28px]">100%</span>
+          </div>
+
+          <button id="ctxDuplicateBtn" class="px-2 py-0.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-xs flex items-center gap-1 border border-outline-variant" title="Duplicar elemento">
+            <span class="material-symbols-outlined text-xs">content_copy</span>
+            <span>Duplicar</span>
+          </button>
+          <button id="ctxDeleteBtn" class="px-2 py-0.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs flex items-center gap-1 border border-red-200" title="Eliminar elemento">
+            <span class="material-symbols-outlined text-xs">delete</span>
+            <span>Eliminar</span>
+          </button>
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- FLOATING INLINE TEXT SELECTION HIGHLIGHTER & TYPOGRAPHY TOOLBAR -->
+    <div id="floatingTextToolbar" class="hidden absolute bg-slate-900/95 backdrop-blur-md text-white p-1 rounded-2xl shadow-2xl z-50 flex items-center gap-1.5 border border-slate-700 animate-in fade-in zoom-in-95">
+      
+      <!-- Inline Font Picker for selected words -->
+      <select id="inlineFontFamily" class="bg-slate-800 text-white font-bold text-xs rounded-lg px-1.5 py-0.5 border border-slate-600 outline-none cursor-pointer max-w-[130px]" title="Cambiar fuente de la palabra seleccionada">
+        <option value="" disabled selected>Fuente...</option>
+        <option value="'Patrick Hand', cursive">Patrick Hand</option>
+        <option value="'Permanent Marker', cursive">Permanent Marker</option>
+        <option value="'Caveat', cursive">Caveat</option>
+        <option value="'Kalam', cursive">Kalam</option>
+        <option value="'Indie Flower', cursive">Indie Flower</option>
+        <option value="'Shadows Into Light', cursive">Shadows Into Light</option>
+        <option value="'Architects Daughter', cursive">Architects Daughter</option>
+        <option value="'Gloria Hallelujah', cursive">Gloria Hallelujah</option>
+        <option value="'Amatic SC', cursive">Amatic SC</option>
+        <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+        <option value="'Playfair Display', serif">Playfair Display</option>
+      </select>
+
+      <div class="h-4 w-px bg-slate-700"></div>
+
+      <!-- Quick Highlighters -->
+      <button class="inline-hl-btn w-5 h-5 rounded-full bg-[#fde047] border border-white hover:scale-110 transition-transform" data-color="#fde047" title="Amarillo pastel"></button>
+      <button class="inline-hl-btn w-5 h-5 rounded-full bg-[#f472b6] border border-white hover:scale-110 transition-transform" data-color="#f472b6" title="Rosa pastel"></button>
+      <button class="inline-hl-btn w-5 h-5 rounded-full bg-[#6ee7b7] border border-white hover:scale-110 transition-transform" data-color="#6ee7b7" title="Verde menta"></button>
+      <button class="inline-hl-btn w-5 h-5 rounded-full bg-[#c084fc] border border-white hover:scale-110 transition-transform" data-color="#c084fc" title="Lavanda"></button>
+      <button class="inline-hl-btn w-5 h-5 rounded-full bg-[#7dd3fc] border border-white hover:scale-110 transition-transform" data-color="#7dd3fc" title="Celeste"></button>
+      <button class="inline-hl-btn w-5 h-5 rounded-full bg-[#fdba74] border border-white hover:scale-110 transition-transform" data-color="#fdba74" title="Naranja"></button>
+      
+      <div class="h-4 w-px bg-slate-700 mx-0.5"></div>
+      
+      <button id="inlineBoldBtn" class="w-6 h-6 rounded-lg hover:bg-slate-800 font-bold text-xs flex items-center justify-center" title="Negrita">B</button>
+      <button id="inlineItalicBtn" class="w-6 h-6 rounded-lg hover:bg-slate-800 italic text-xs flex items-center justify-center font-serif" title="Cursiva">I</button>
+      <button id="inlineUnderlineBtn" class="w-6 h-6 rounded-lg hover:bg-slate-800 underline text-xs flex items-center justify-center" title="Subrayado">U</button>
+      <button id="inlineClearHlBtn" class="w-6 h-6 rounded-lg hover:bg-slate-800 text-xs flex items-center justify-center text-red-400" title="Quitar formato / resaltado">
+        <span class="material-symbols-outlined text-xs">format_clear</span>
+      </button>
+    </div>
+
+    <!-- FREEHAND DRAWING / INK FLOATING TOOLBAR -->
+    <div id="drawingToolbar" class="hidden bg-surface-bright/95 backdrop-blur-md border-b border-outline-variant py-1 px-4 flex items-center justify-between z-20 shadow-sm font-sans">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-xs text-primary flex items-center gap-1">
+          <span class="material-symbols-outlined text-base">brush</span> TINTA:
+        </span>
+        <button id="penToolBtn" class="px-2.5 py-0.5 rounded-lg bg-primary text-on-primary font-bold text-xs">Pluma</button>
+        <button id="brushToolBtn" class="px-2.5 py-0.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-xs">Rotulador Pastel</button>
+        <button id="eraserToolBtn" class="px-2.5 py-0.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-bold text-xs">Borrador</button>
+
+        <div class="flex items-center gap-1 pl-2 border-l border-outline-variant">
+          <button class="draw-color-btn w-4 h-4 rounded-full bg-[#1b1c19] border border-white ring-1 ring-primary" data-drawcolor="#1b1c19"></button>
+          <button class="draw-color-btn w-4 h-4 rounded-full bg-[#fde047] border border-white" data-drawcolor="#fde047"></button>
+          <button class="draw-color-btn w-4 h-4 rounded-full bg-[#fbcfe8] border border-white" data-drawcolor="#fbcfe8"></button>
+          <button class="draw-color-btn w-4 h-4 rounded-full bg-[#b7cdad] border border-white" data-drawcolor="#b7cdad"></button>
+          <button class="draw-color-btn w-4 h-4 rounded-full bg-[#38bdf8] border border-white" data-drawcolor="#38bdf8"></button>
+        </div>
+
+        <input type="range" id="drawStrokeSlider" min="2" max="24" value="8" class="w-14 h-1 bg-outline-variant rounded-lg accent-primary" />
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="clearDrawingCanvasBtn" class="px-2 py-0.5 text-xs font-bold text-error hover:bg-error-container rounded-lg">Limpiar</button>
+        <button id="closeDrawingModeBtn" class="px-2.5 py-0.5 bg-surface-container hover:bg-surface-container-high rounded-lg font-bold text-xs">Listo</button>
+      </div>
+    </div>
+
+    <!-- MAIN CANVA A4 DESK VIEWPORT -->
+    <main class="flex-1 flex overflow-hidden relative">
+      <section id="canvasPane" class="flex-1 bg-[#c7c3b6] overflow-auto p-4 md:p-8 flex flex-col items-center relative select-none">
+        
+        <!-- Multi-Page Sheets Container -->
+        <div id="pagesContainer" class="flex flex-col items-center gap-6 w-full">
+          
+          <!-- Page 1 (Exact A4 794px x 1123px) -->
+          <div id="noteCanvas" class="a4-page-sheet canvas-vertical theme-pink pattern-grid style-direct-grid bg-surface-bright relative font-aesthetic select-text" data-page="1">
+            <div class="page-print-guide"></div>
+
+            <canvas id="drawingCanvas" class="absolute inset-0 z-20 pointer-events-none w-full h-full"></canvas>
+
+            <div id="canvasElementsArea" class="canvas-elements-subarea relative z-10">
+              <!-- Dynamic Elements -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Add Page Bottom Button -->
+        <div class="mt-6 mb-8 flex items-center justify-center">
+          <button id="btnAddPageBottom" class="px-6 py-2.5 bg-surface-bright hover:bg-surface-container-highest text-primary border-2 border-dashed border-primary font-bold text-xs font-sans rounded-2xl shadow-md flex items-center gap-2 hover:scale-105 active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-lg">note_add</span>
+            <span>+ Añadir Página 2 (A4)</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Google Drive Modal -->
+  <div id="googleDriveModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-50 p-4 font-sans animate-in fade-in">
+    <div class="bg-surface-bright rounded-3xl p-6 max-w-md w-full shadow-2xl border border-outline-variant">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-lg text-on-surface flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">cloud_sync</span> Sincronizar Google Drive
+        </h3>
+        <button id="closeDriveModalBtn" class="text-on-surface-variant hover:text-on-surface">✕</button>
+      </div>
+      <p class="text-xs text-on-surface-variant mb-4">
+        Guarda este archivo (.jonsu) directamente en tu almacenamiento de Google Drive para abrirlo y editarlo cuando quieras.
+      </p>
+      <div class="space-y-2">
+        <button id="driveSaveJonsuBtn" class="w-full py-2.5 bg-primary text-on-primary font-bold rounded-xl shadow-xs hover:bg-primary-container transition-colors flex items-center justify-center gap-2 text-xs">
+          <span class="material-symbols-outlined text-sm">cloud_upload</span> Guardar como .jonsu
+        </button>
+        <label class="w-full py-2.5 bg-surface-container text-on-surface font-bold rounded-xl border border-outline-variant hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2 text-xs cursor-pointer">
+          <span class="material-symbols-outlined text-sm">folder_open</span> Abrir archivo .jonsu
+          <input type="file" id="driveFileInput" accept=".jonsu,.json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 bg-slate-900/90 text-white font-sans text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700/80 transform translate-y-12 opacity-0 pointer-events-none transition-all duration-200 z-50 flex items-center gap-2">
+    <span class="material-symbols-outlined text-sm text-emerald-400">check_circle</span>
+    <span id="toastMsg">Apunte listo</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
