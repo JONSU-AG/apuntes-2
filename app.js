@@ -60,10 +60,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const toast = document.getElementById('toast');
   const toastMsg = document.getElementById('toastMsg');
 
-  // 3-Mode Action Capsule
+  // 4-Mode Action Capsule (Mover | Editar | Resaltar | Dibujar)
   const modeBtnMove = document.getElementById('modeBtnMove');
   const modeBtnEdit = document.getElementById('modeBtnEdit');
   const modeBtnHighlight = document.getElementById('modeBtnHighlight');
+  const modeBtnDraw = document.getElementById('modeBtnDraw');
   const propSetMove = document.getElementById('propSetMove');
   const propSetEdit = document.getElementById('propSetEdit');
   const propSetHighlight = document.getElementById('propSetHighlight');
@@ -89,11 +90,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawerFontLibraryList = document.getElementById('drawerFontLibraryList');
   const rawTextInput = document.getElementById('rawTextInput');
   const generateAiNoteBtn = document.getElementById('generateAiNoteBtn');
+  const pasteGeminiAnalyzeBtn = document.getElementById('pasteGeminiAnalyzeBtn');
   const clearRawTextBtn = document.getElementById('clearRawTextBtn');
   const drawerLoadSampleBtn = document.getElementById('drawerLoadSampleBtn');
   const sideImagePolaroidInput = document.getElementById('sideImagePolaroidInput');
   const sideImagePngStickerInput = document.getElementById('sideImagePngStickerInput');
   const drawerToggleDrawBtn = document.getElementById('drawerToggleDrawBtn');
+  const drawerToggleDrawText = document.getElementById('drawerToggleDrawText');
+  const drawStatusBadge = document.getElementById('drawStatusBadge');
+
+  // Gemini IA Drawer Tab
+  const geminiRawInput = document.getElementById('geminiRawInput');
+  const geminiLoadSampleBtn = document.getElementById('geminiLoadSampleBtn');
+  const geminiClearInputBtn = document.getElementById('geminiClearInputBtn');
+  const geminiAnalyzeAndRenderBtn = document.getElementById('geminiAnalyzeAndRenderBtn');
+  const geminiCoherenceTextBtn = document.getElementById('geminiCoherenceTextBtn');
+  const geminiInsertAsBlockBtn = document.getElementById('geminiInsertAsBlockBtn');
 
   // Canva Top Bar
   const noteTitleInput = document.getElementById('noteTitleInput');
@@ -115,6 +127,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const exportPrintBtn = document.getElementById('exportPrintBtn');
   const exportPdfBtn = document.getElementById('exportPdfBtn');
   const exportPngBtn = document.getElementById('exportPngBtn');
+  const exportSaveJonsuBtn = document.getElementById('exportSaveJonsuBtn');
+  const exportOpenJonsuBtn = document.getElementById('exportOpenJonsuBtn');
   const exportDriveDirectBtn = document.getElementById('exportDriveDirectBtn');
 
   // Contextual Canva Property Bar
@@ -126,10 +140,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const ctxBoxStyle = document.getElementById('ctxBoxStyle');
   const ctxOpacitySlider = document.getElementById('ctxOpacitySlider');
   const ctxOpacityValue = document.getElementById('ctxOpacityValue');
+  const ctxGeminiBtn = document.getElementById('ctxGeminiBtn');
   const ctxDuplicateBtn = document.getElementById('ctxDuplicateBtn');
   const ctxDeleteBtn = document.getElementById('ctxDeleteBtn');
   const ctxBringForwardBtn = document.getElementById('ctxBringForwardBtn');
   const ctxSendBackwardBtn = document.getElementById('ctxSendBackwardBtn');
+
+  // Responsive Drawer Backdrop & Mobile Zoom Fit
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  const btnMobileZoomFit = document.getElementById('btnMobileZoomFit');
+
+  // Mini Floating Element Toolbar (Edición chiquita de colores y letra)
+  const miniElementToolbar = document.getElementById('miniElementToolbar');
+  const miniElFontSelect = document.getElementById('miniElFontSelect');
+  const miniElFontSizeDown = document.getElementById('miniElFontSizeDown');
+  const miniElFontSizeUp = document.getElementById('miniElFontSizeUp');
+  const miniElDuplicateBtn = document.getElementById('miniElDuplicateBtn');
+  const miniElDeleteBtn = document.getElementById('miniElDeleteBtn');
+
+  // Mini Floating Text Selection Bubble (Efectos de letra, colores y resaltador)
+  const floatingTextFormatBar = document.getElementById('floatingTextFormatBar');
+  const floatingTextFontSelect = document.getElementById('floatingTextFontSelect');
+  const ftBtnBold = document.getElementById('ftBtnBold');
+  const ftBtnItalic = document.getElementById('ftBtnItalic');
+  const ftBtnUnderline = document.getElementById('ftBtnUnderline');
+  const ftBtnRemoveHighlight = document.getElementById('ftBtnRemoveHighlight');
 
   // Google Drive Modal
   const googleDriveModal = document.getElementById('googleDriveModal');
@@ -138,12 +173,49 @@ document.addEventListener('DOMContentLoaded', () => {
   const sidebarImportDriveBtn = document.getElementById('sidebarImportDriveBtn');
   const driveSaveJonsuBtn = document.getElementById('driveSaveJonsuBtn');
   const driveFileInput = document.getElementById('driveFileInput');
+  const driveDropZone = document.getElementById('driveDropZone');
 
-  // Drawing Tools
-  const penToolBtn = document.getElementById('penToolBtn');
-  const brushToolBtn = document.getElementById('brushToolBtn');
-  const eraserToolBtn = document.getElementById('eraserToolBtn');
+  // Drawing Tools (GoodNotes Digital Ink & Inking Suite)
+  const toolPenBtn = document.getElementById('toolPenBtn');
+  const toolFountainBtn = document.getElementById('toolFountainBtn');
+  const toolHighlighterBtn = document.getElementById('toolHighlighterBtn');
+  const toolBrushBtn = document.getElementById('toolBrushBtn');
+  const toolPencilBtn = document.getElementById('toolPencilBtn');
+  const toolAiWriteBtn = document.getElementById('toolAiWriteBtn');
+  const toolShapesBtn = document.getElementById('toolShapesBtn');
+  const toolLassoBtn = document.getElementById('toolLassoBtn');
+  const toolEraserBtn = document.getElementById('toolEraserBtn');
+  const drawerTranscribeAiBtn = document.getElementById('drawerTranscribeAiBtn');
+
+  // Top Floating Inking Suite
+  const topToolPenBtn = document.getElementById('topToolPenBtn');
+  const topToolFountainBtn = document.getElementById('topToolFountainBtn');
+  const topToolBrushBtn = document.getElementById('topToolBrushBtn');
+  const topToolHighlighterBtn = document.getElementById('topToolHighlighterBtn');
+  const topToolPencilBtn = document.getElementById('topToolPencilBtn');
+  const topToolAiWriteBtn = document.getElementById('topToolAiWriteBtn');
+  const topToolShapesBtn = document.getElementById('topToolShapesBtn');
+  const topToolLassoBtn = document.getElementById('topToolLassoBtn');
+  const topToolEraserBtn = document.getElementById('topToolEraserBtn');
+  const btnTranscribeHandwriting = document.getElementById('btnTranscribeHandwriting');
+  const btnUndoStroke = document.getElementById('btnUndoStroke');
+  const btnRedoStroke = document.getElementById('btnRedoStroke');
+  const topClearDrawingBtn = document.getElementById('topClearDrawingBtn');
+  const topCloseDrawingBtn = document.getElementById('topCloseDrawingBtn');
+  const topDrawStrokeSlider = document.getElementById('topDrawStrokeSlider');
+
+  // AI Handwriting Banner Elements
+  const aiWritingPromptBanner = document.getElementById('aiWritingPromptBanner');
+  const aiWritingSpinner = document.getElementById('aiWritingSpinner');
+  const aiWritingIcon = document.getElementById('aiWritingIcon');
+  const aiWritingBannerText = document.getElementById('aiWritingBannerText');
+  const aiWritingTranscribeNowBtn = document.getElementById('aiWritingTranscribeNowBtn');
+
   const drawStrokeSlider = document.getElementById('drawStrokeSlider');
+  const drawStrokeValue = document.getElementById('drawStrokeValue');
+  const drawStrokePreviewDot = document.getElementById('drawStrokePreviewDot');
+  const drawCurrentColorLabel = document.getElementById('drawCurrentColorLabel');
+  const drawerInkColorList = document.getElementById('drawerInkColorList');
   const clearDrawingCanvasBtn = document.getElementById('clearDrawingCanvasBtn');
   const closeDrawingModeBtn = document.getElementById('closeDrawingModeBtn');
 
@@ -761,11 +833,11 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   // ══════════════════════════════════════════════════════════════════
-  // 4. 3-MODE ACTION SWITCHER (MOVER | EDITAR | RESALTAR)
+  // 4. 4-MODE ACTION SWITCHER (MOVER | EDITAR | RESALTAR | DIBUJAR)
   // ══════════════════════════════════════════════════════════════════
   function setActionMode(mode) {
     currentActionMode = mode;
-    [modeBtnMove, modeBtnEdit, modeBtnHighlight].forEach(b => {
+    [modeBtnMove, modeBtnEdit, modeBtnHighlight, modeBtnDraw].forEach(b => {
       if (b) {
         b.classList.remove('active', 'bg-blue-600', 'text-white');
         b.classList.add('text-on-surface-variant');
@@ -777,6 +849,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (mode === 'move') {
+      if (typeof setDrawingMode === 'function') setDrawingMode(false);
       if (modeBtnMove) {
         modeBtnMove.classList.add('active', 'bg-blue-600', 'text-white');
         modeBtnMove.classList.remove('text-on-surface-variant');
@@ -784,24 +857,33 @@ document.addEventListener('DOMContentLoaded', () => {
       if (propSetMove) propSetMove.classList.remove('hidden');
       showToast('Modo Mover: Arrastra libremente cualquier bloque');
     } else if (mode === 'edit') {
+      if (typeof setDrawingMode === 'function') setDrawingMode(false);
       if (modeBtnEdit) {
         modeBtnEdit.classList.add('active', 'bg-blue-600', 'text-white');
         modeBtnEdit.classList.remove('text-on-surface-variant');
       }
       if (propSetEdit) propSetEdit.classList.remove('hidden');
     } else if (mode === 'highlight') {
+      if (typeof setDrawingMode === 'function') setDrawingMode(false);
       if (modeBtnHighlight) {
         modeBtnHighlight.classList.add('active', 'bg-blue-600', 'text-white');
         modeBtnHighlight.classList.remove('text-on-surface-variant');
       }
       if (propSetHighlight) propSetHighlight.classList.remove('hidden');
       showToast('Modo Resaltar: Selecciona texto o usa marcadores');
+    } else if (mode === 'draw') {
+      if (typeof setDrawingMode === 'function') setDrawingMode(true);
+      if (modeBtnDraw) {
+        modeBtnDraw.classList.add('active', 'bg-blue-600', 'text-white');
+        modeBtnDraw.classList.remove('text-on-surface-variant');
+      }
     }
   }
 
   if (modeBtnMove) modeBtnMove.addEventListener('click', () => setActionMode('move'));
   if (modeBtnEdit) modeBtnEdit.addEventListener('click', () => setActionMode('edit'));
   if (modeBtnHighlight) modeBtnHighlight.addEventListener('click', () => setActionMode('highlight'));
+  if (modeBtnDraw) modeBtnDraw.addEventListener('click', () => setActionMode('draw'));
 
   // ══════════════════════════════════════════════════════════════════
   // 5. INLINE TEXT SELECTION HIGHLIGHTER & TYPOGRAPHY TOOLBAR
@@ -1085,40 +1167,113 @@ document.addEventListener('DOMContentLoaded', () => {
   // 7. CANVA DOCK & DRAWER INITIALIZATION (WITH RICH LIVE PREVIEWS)
   // ══════════════════════════════════════════════════════════════════
   function initCanvaDock() {
+    const mobDrawerTabBtns = document.querySelectorAll('.mob-drawer-tab-btn');
+
+    const selectDrawerTab = (tabId) => {
+      canvaDockBtns.forEach(b => {
+        if (b.getAttribute('data-tab') === tabId) {
+          b.classList.add('active');
+        } else {
+          b.classList.remove('active');
+        }
+      });
+
+      mobDrawerTabBtns.forEach(b => {
+        if (b.getAttribute('data-tab') === tabId) {
+          b.classList.add('active', 'bg-blue-600', 'text-white');
+          b.classList.remove('bg-slate-800', 'text-slate-300');
+        } else {
+          b.classList.remove('active', 'bg-blue-600', 'text-white');
+          b.classList.add('bg-slate-800', 'text-slate-300');
+        }
+      });
+
+      document.querySelectorAll('.drawer-tab-pane').forEach(p => p.classList.add('hidden'));
+      const activePane = document.getElementById(tabId);
+      if (activePane) activePane.classList.remove('hidden');
+
+      // Update drawer title
+      const titles = {
+        'tab-designs': 'Auto-Diseños (18 Estilos con Vista Previa)',
+        'tab-layouts': 'Layouts (8 Distribuciones Estructurales)',
+        'tab-elements': 'Elementos & Stickers',
+        'tab-text': 'Texto & Tipografía (12 Fuentes)',
+        'tab-gemini': '✨ Gemini IA (Coherencia Estricta)',
+        'tab-paste': 'Pegar Apunte (Maquetador Automático)',
+        'tab-uploads': 'Subidas & Fotos',
+        'tab-styles': 'Temas de Color & Cuadrícula',
+        'tab-draw': 'Dibujar con Tinta GoodNotes',
+        'tab-drive': 'Google Drive & Archivos'
+      };
+      if (drawerTitle) {
+        drawerTitle.innerHTML = `<span class="material-symbols-outlined text-secondary text-lg">category</span> <span>${titles[tabId] || 'Panel'}</span>`;
+      }
+
+      if (tabId === 'tab-draw') {
+        setActionMode('draw');
+      }
+
+      canvaDrawer.classList.remove('closed');
+      if (window.innerWidth <= 1024 && drawerBackdrop) {
+        drawerBackdrop.classList.remove('hidden');
+      }
+    };
+
     canvaDockBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        canvaDockBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
         const tabId = btn.getAttribute('data-tab');
-        document.querySelectorAll('.drawer-tab-pane').forEach(p => p.classList.add('hidden'));
-        const activePane = document.getElementById(tabId);
-        if (activePane) activePane.classList.remove('hidden');
-
-        // Update drawer title
-        const titles = {
-          'tab-designs': 'Auto-Diseños (18 Estilos con Vista Previa)',
-          'tab-layouts': 'Layouts (8 Distribuciones Estructurales)',
-          'tab-elements': 'Elementos & Stickers',
-          'tab-text': 'Texto & Tipografía (12 Fuentes)',
-          'tab-paste': 'Pegar Apunte (Maquetador Automático)',
-          'tab-uploads': 'Subidas & Fotos',
-          'tab-styles': 'Temas de Color & Cuadrícula',
-          'tab-draw': 'Dibujar con Tinta',
-          'tab-drive': 'Google Drive & Archivos'
-        };
-        drawerTitle.innerHTML = `<span class="material-symbols-outlined text-secondary text-lg">category</span> <span>${titles[tabId] || 'Panel'}</span>`;
-
-        canvaDrawer.classList.remove('closed');
+        selectDrawerTab(tabId);
       });
     });
 
+    mobDrawerTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.getAttribute('data-tab');
+        selectDrawerTab(tabId);
+      });
+    });
+
+    const closeDrawerSafely = () => {
+      canvaDrawer.classList.add('closed');
+      if (drawerBackdrop) drawerBackdrop.classList.add('hidden');
+    };
+
+    const openDrawerSafely = () => {
+      canvaDrawer.classList.remove('closed');
+      if (window.innerWidth <= 1024 && drawerBackdrop) {
+        drawerBackdrop.classList.remove('hidden');
+      }
+    };
+
     if (closeDrawerBtn) {
-      closeDrawerBtn.addEventListener('click', () => canvaDrawer.classList.add('closed'));
+      closeDrawerBtn.addEventListener('click', closeDrawerSafely);
     }
 
     if (toggleDrawerBtn) {
-      toggleDrawerBtn.addEventListener('click', () => canvaDrawer.classList.toggle('closed'));
+      toggleDrawerBtn.addEventListener('click', () => {
+        if (canvaDrawer.classList.contains('closed')) {
+          openDrawerSafely();
+        } else {
+          closeDrawerSafely();
+        }
+      });
+    }
+
+    if (drawerBackdrop) {
+      drawerBackdrop.addEventListener('click', closeDrawerSafely);
+    }
+
+    // Default closed state on mobile devices so the canvas is 100% visible on load
+    if (window.innerWidth <= 1024) {
+      canvaDrawer.classList.add('closed');
+      if (drawerBackdrop) drawerBackdrop.classList.add('hidden');
+    }
+
+    if (btnMobileZoomFit) {
+      btnMobileZoomFit.addEventListener('click', () => {
+        autoFitSheet();
+        showToast('Zoom ajustado a pantalla');
+      });
     }
   }
 
@@ -1242,42 +1397,128 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ══════════════════════════════════════════════════════════════════
-  // 8. ZOOM & AUTO-FIT CONTROLS
+  // 8. ZOOM & RESPONSIVE AUTO-FIT ENGINE
   // ══════════════════════════════════════════════════════════════════
-  function applyZoom(zoomFactor) {
-    currentZoom = zoomFactor;
+  let isAutoFitActive = true;
+
+  function updateContainerWrapperDimensions() {
+    const wrapper = document.getElementById('pagesContainerWrapper');
+    if (!wrapper || !pagesContainer) return;
+    const sheetWidth = currentOrientation === 'horizontal' ? 1123 : 794;
+    const sheetHeight = currentOrientation === 'horizontal' ? 794 : 1123;
+    const count = pageCount || 1;
+    const totalUnscaledHeight = sheetHeight * count + (count - 1) * 32;
+
+    const scaledW = Math.round(sheetWidth * currentZoom);
+    const scaledH = Math.round(totalUnscaledHeight * currentZoom);
+
+    wrapper.style.width = `${scaledW}px`;
+    wrapper.style.height = `${scaledH}px`;
+  }
+
+  function applyZoom(zoomFactor, manual = true) {
+    if (manual) isAutoFitActive = false;
+    currentZoom = Math.max(0.3, Math.min(1.8, parseFloat(zoomFactor.toFixed(2))));
     pagesContainer.style.transform = `scale(${currentZoom})`;
-    if (topZoomSelector) {
-      topZoomSelector.value = zoomFactor === 0.85 ? '0.85' : `${zoomFactor}`;
+    updateContainerWrapperDimensions();
+    if (topZoomSelector && manual) {
+      topZoomSelector.value = `${currentZoom}`;
     }
   }
 
-  function autoFitSheet() {
+  function autoFitSheet(showNotification = false) {
     if (!canvasPane || !pagesContainer) return;
-    const paneWidth = canvasPane.clientWidth - 48;
-    const paneHeight = canvasPane.clientHeight - 48;
+    const isMobile = window.innerWidth < 768;
+    const padX = isMobile ? 16 : 32;
+    const padY = isMobile ? 16 : 36;
+    // Get real available width and height inside canvasPane
+    const paneWidth = Math.max(260, canvasPane.clientWidth - padX);
+    const paneHeight = Math.max(260, canvasPane.clientHeight - padY);
 
     const sheetWidth = currentOrientation === 'horizontal' ? 1123 : 794;
     const sheetHeight = currentOrientation === 'horizontal' ? 794 : 1123;
 
     const scaleX = paneWidth / sheetWidth;
     const scaleY = paneHeight / sheetHeight;
-    const fitScale = Math.min(scaleX, scaleY, 1.1);
+    // On mobile devices, fit by width so the sheet fills the phone screen naturally like GoodNotes
+    // On desktop, fit both width and height to see the whole page
+    const fitScale = isMobile ? Math.min(1.1, scaleX) : Math.min(scaleX, scaleY, 1.05);
 
-    currentZoom = Math.max(0.4, Math.min(1.2, parseFloat(fitScale.toFixed(2))));
+    currentZoom = Math.max(0.28, Math.min(1.4, parseFloat(fitScale.toFixed(2))));
     pagesContainer.style.transform = `scale(${currentZoom})`;
+    updateContainerWrapperDimensions();
     if (topZoomSelector) topZoomSelector.value = 'fit';
-    showToast(`Lienzo ajustado a pantalla (${Math.round(currentZoom * 100)}%)`);
+    if (showNotification) {
+      showToast(`Lienzo centrado y ajustado (${Math.round(currentZoom * 100)}%)`);
+    }
   }
 
-  if (btnZoomIn) btnZoomIn.addEventListener('click', () => applyZoom(Math.min(1.5, currentZoom + 0.1)));
-  if (btnZoomOut) btnZoomOut.addEventListener('click', () => applyZoom(Math.max(0.4, currentZoom - 0.1)));
-  if (btnZoomFit) btnZoomFit.addEventListener('click', autoFitSheet);
+  if (btnZoomIn) btnZoomIn.addEventListener('click', () => applyZoom(currentZoom + 0.1, true));
+  if (btnZoomOut) btnZoomOut.addEventListener('click', () => applyZoom(currentZoom - 0.1, true));
+  if (btnZoomFit) {
+    btnZoomFit.addEventListener('click', () => {
+      isAutoFitActive = true;
+      autoFitSheet(true);
+    });
+  }
+
   if (topZoomSelector) {
     topZoomSelector.addEventListener('change', (e) => {
-      if (e.target.value === 'fit') autoFitSheet();
-      else applyZoom(parseFloat(e.target.value));
+      if (e.target.value === 'fit') {
+        isAutoFitActive = true;
+        autoFitSheet(true);
+      } else {
+        applyZoom(parseFloat(e.target.value), true);
+      }
     });
+  }
+
+  // Automatic Viewport Resize Observer for Real-Time Responsiveness
+  if (window.ResizeObserver && canvasPane) {
+    let resizeTimer = null;
+    const resizeObs = new ResizeObserver(() => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (isAutoFitActive) {
+          autoFitSheet(false);
+        } else {
+          updateContainerWrapperDimensions();
+        }
+      }, 50);
+    });
+    resizeObs.observe(canvasPane);
+  }
+
+  // Tablet Pinch-to-Zoom Gesture for Canvas Viewport
+  let initialPinchDistance = null;
+  let initialPinchZoom = currentZoom;
+
+  if (canvasPane) {
+    canvasPane.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        initialPinchDistance = Math.hypot(dx, dy);
+        initialPinchZoom = currentZoom;
+      }
+    }, { passive: true });
+
+    canvasPane.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && initialPinchDistance) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const currentDist = Math.hypot(dx, dy);
+        const ratio = currentDist / initialPinchDistance;
+        const targetZoom = Math.max(0.35, Math.min(1.6, parseFloat((initialPinchZoom * ratio).toFixed(2))));
+        applyZoom(targetZoom);
+      }
+    }, { passive: true });
+
+    canvasPane.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) {
+        initialPinchDistance = null;
+      }
+    }, { passive: true });
   }
 
   // ══════════════════════════════════════════════════════════════════
@@ -1436,9 +1677,58 @@ document.addEventListener('DOMContentLoaded', () => {
     page.style.fontFamily = currentFontFamily;
     page.innerHTML = `
       <div class="page-print-guide"></div>
+      <canvas class="page-drawing-canvas absolute inset-0 z-20 pointer-events-none w-full h-full"></canvas>
       <div class="canvas-elements-subarea relative z-10"></div>
     `;
+
+    // Double-click on blank space of page creates a new note right at click coordinates!
+    page.addEventListener('dblclick', (e) => {
+      if (isDrawingMode) return;
+      if (e.target.closest('.canvas-block') || e.target.closest('button') || e.target.closest('.block-drag-bar')) return;
+      const rect = page.getBoundingClientRect();
+      const x = Math.max(20, (e.clientX - rect.left) / currentZoom - 50);
+      const y = Math.max(20, (e.clientY - rect.top) / currentZoom - 20);
+      
+      const subarea = page.querySelector('.canvas-elements-subarea') || page;
+      const textBlock = document.createElement('div');
+      textBlock.className = 'canvas-block p-2.5 bg-surface-bright/95 border border-outline-variant/60 rounded-xl shadow-xs';
+      textBlock.style.position = 'absolute';
+      textBlock.style.left = `${Math.round(x)}px`;
+      textBlock.style.top = `${Math.round(y)}px`;
+      textBlock.style.minWidth = '160px';
+      textBlock.innerHTML = `<p contenteditable="true" class="font-patrick text-base outline-none text-slate-800">Escribe aquí tu nota...</p>`;
+      
+      recordHistoryState();
+      attachBlockEvents(textBlock);
+      subarea.appendChild(textBlock);
+      selectElement(textBlock);
+
+      const p = textBlock.querySelector('p');
+      if (p) {
+        p.focus();
+        try {
+          const range = document.createRange();
+          range.selectNodeContents(p);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        } catch {}
+      }
+      showToast('Nuevo texto añadido');
+    });
+
+    if (typeof setupPageDrawingCanvas === 'function') {
+      setupPageDrawingCanvas(page);
+    }
     return page;
+  }
+
+  function updatePageIndicators() {
+    const total = document.querySelectorAll('.a4-page-sheet').length || pageCount || 1;
+    const gnMobPageIndicator = document.getElementById('gnMobPageIndicator');
+    if (gnMobPageIndicator) {
+      gnMobPageIndicator.textContent = `${total} pág${total > 1 ? 's' : ''}`;
+    }
   }
 
   function addNewPage() {
@@ -1447,6 +1737,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const newPage = createPageSheet(pageCount);
     pagesContainer.appendChild(newPage);
     if (btnAddPageBottom) btnAddPageBottom.querySelector('span:last-child').textContent = `+ Añadir Página ${pageCount + 1} (A4)`;
+    updatePageIndicators();
     showToast(`Página ${pageCount} A4 añadida`);
     saveToLocalStorage();
   }
@@ -1460,8 +1751,9 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let i = allSheets.length - 1; i >= 1; i--) {
       const sheet = allSheets[i];
       const blocksInSheet = sheet.querySelectorAll('.canvas-block');
+      const hasDrawing = sheet.getAttribute('data-has-drawing') === 'true';
       
-      if (blocksInSheet.length === 0) {
+      if (blocksInSheet.length === 0 && !hasDrawing) {
         sheet.remove();
         removedAny = true;
       } else {
@@ -1477,6 +1769,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnAddPageBottom) {
       btnAddPageBottom.querySelector('span:last-child').textContent = `+ Añadir Página ${pageCount + 1} (A4)`;
     }
+    updatePageIndicators();
     if (removedAny) {
       saveToLocalStorage();
     }
@@ -1576,12 +1869,232 @@ document.addEventListener('DOMContentLoaded', () => {
       const opPct = isNaN(op) ? 100 : Math.round(op * 100);
       if (ctxOpacitySlider) ctxOpacitySlider.value = opPct;
       if (ctxOpacityValue) ctxOpacityValue.textContent = `${opPct}%`;
+
+      positionMiniElementToolbar(selectedElement);
     }
   }
 
   function deselectElement() {
     if (selectedElement) selectedElement.classList.remove('selected');
     selectedElement = null;
+    hideMiniElementToolbar();
+  }
+
+  // ─── MINI FLOATING ELEMENT TOOLBAR (Edición chiquita de colores y letra) ───
+  function positionMiniElementToolbar(el) {
+    if (!miniElementToolbar || !el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) return;
+
+    miniElementToolbar.classList.remove('hidden');
+    const tbW = miniElementToolbar.offsetWidth || 280;
+    const tbH = miniElementToolbar.offsetHeight || 38;
+
+    let left = rect.left + (rect.width - tbW) / 2;
+    let top = rect.top - tbH - 8;
+
+    // Boundary constraints
+    left = Math.max(10, Math.min(window.innerWidth - tbW - 10, left));
+    if (top < 55) {
+      top = rect.bottom + 8; // Flip below if near header
+    }
+
+    miniElementToolbar.style.left = `${left}px`;
+    miniElementToolbar.style.top = `${top}px`;
+  }
+
+  function hideMiniElementToolbar() {
+    if (miniElementToolbar) miniElementToolbar.classList.add('hidden');
+  }
+
+  // Mini Element Font Selector
+  if (miniElFontSelect) {
+    miniElFontSelect.addEventListener('change', (e) => {
+      if (!selectedElement) return;
+      recordHistoryState();
+      const font = e.target.value;
+      selectedElement.style.fontFamily = `'${font}', cursive, sans-serif`;
+      selectedElement.querySelectorAll('p, li, td, th, h1, h2, h3, h4, span').forEach(n => {
+        n.style.fontFamily = `'${font}', cursive, sans-serif`;
+      });
+      saveToLocalStorage();
+    });
+  }
+
+  // Mini Element Font Size A- / A+
+  if (miniElFontSizeDown) {
+    miniElFontSizeDown.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedElement) return;
+      adjustBlockFontSize(selectedElement, -1);
+      positionMiniElementToolbar(selectedElement);
+    });
+  }
+  if (miniElFontSizeUp) {
+    miniElFontSizeUp.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedElement) return;
+      adjustBlockFontSize(selectedElement, +1);
+      positionMiniElementToolbar(selectedElement);
+    });
+  }
+
+  // Mini Element Color Palette (6 Aesthetic Colors)
+  document.querySelectorAll('.mini-el-color-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedElement) return;
+      recordHistoryState();
+      const color = btn.getAttribute('data-color');
+      selectedElement.style.backgroundColor = color;
+      selectedElement.style.borderColor = (color === '#ffffff') ? 'rgba(0,0,0,0.18)' : color;
+      saveToLocalStorage();
+    });
+  });
+
+  // Mini Element Duplicate
+  if (miniElDuplicateBtn) {
+    miniElDuplicateBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedElement) return;
+      recordHistoryState();
+      const clone = selectedElement.cloneNode(true);
+      clone.id = `block_${Date.now()}`;
+      clone.querySelectorAll('.block-drag-bar, .block-resize-handle, .block-delete-btn').forEach(n => n.remove());
+      clone.classList.remove('selected');
+
+      const curSheet = selectedElement.closest('.a4-page-sheet') || document.querySelector('.a4-page-sheet');
+      const curLeft = parseFloat(selectedElement.style.left) || 40;
+      const curTop = parseFloat(selectedElement.style.top) || 80;
+      clone.style.position = 'absolute';
+      clone.style.left = `${curLeft + 20}px`;
+      clone.style.top = `${curTop + 20}px`;
+      clone.style.zIndex = `${++maxZIndex}`;
+
+      curSheet.appendChild(clone);
+      attachBlockEvents(clone);
+      selectElement(clone);
+      showToast('Elemento duplicado');
+      saveToLocalStorage();
+    });
+  }
+
+  // Mini Element Delete
+  if (miniElDeleteBtn) {
+    miniElDeleteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!selectedElement) return;
+      deleteBlock(selectedElement);
+      hideMiniElementToolbar();
+    });
+  }
+
+  // ─── MINI FLOATING TEXT SELECTION BUBBLE (Resaltador & Efectos de texto) ───
+  function updateFloatingTextToolbar() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) {
+      if (floatingTextFormatBar) floatingTextFormatBar.classList.add('hidden');
+      return;
+    }
+
+    const text = sel.toString().trim();
+    if (!text) {
+      if (floatingTextFormatBar) floatingTextFormatBar.classList.add('hidden');
+      return;
+    }
+
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const editableParent = (container.nodeType === 1) ? container.closest('[contenteditable="true"]') : container.parentElement?.closest('[contenteditable="true"]');
+
+    if (!editableParent) {
+      if (floatingTextFormatBar) floatingTextFormatBar.classList.add('hidden');
+      return;
+    }
+
+    const rect = range.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) {
+      if (floatingTextFormatBar) floatingTextFormatBar.classList.add('hidden');
+      return;
+    }
+
+    floatingTextFormatBar.classList.remove('hidden');
+    const barW = floatingTextFormatBar.offsetWidth || 300;
+    const barH = floatingTextFormatBar.offsetHeight || 38;
+
+    let left = rect.left + (rect.width - barW) / 2;
+    let top = rect.top - barH - 8;
+
+    left = Math.max(10, Math.min(window.innerWidth - barW - 10, left));
+    if (top < 55) top = rect.bottom + 8;
+
+    floatingTextFormatBar.style.left = `${left}px`;
+    floatingTextFormatBar.style.top = `${top}px`;
+  }
+
+  document.addEventListener('selectionchange', () => {
+    setTimeout(updateFloatingTextToolbar, 60);
+  });
+
+  document.addEventListener('mouseup', () => {
+    setTimeout(updateFloatingTextToolbar, 60);
+  });
+
+  document.addEventListener('touchend', () => {
+    setTimeout(updateFloatingTextToolbar, 100);
+  });
+
+  if (ftBtnBold) ftBtnBold.addEventListener('mousedown', (e) => { e.preventDefault(); document.execCommand('bold'); recordHistoryState(); });
+  if (ftBtnItalic) ftBtnItalic.addEventListener('mousedown', (e) => { e.preventDefault(); document.execCommand('italic'); recordHistoryState(); });
+  if (ftBtnUnderline) ftBtnUnderline.addEventListener('mousedown', (e) => { e.preventDefault(); document.execCommand('underline'); recordHistoryState(); });
+
+  // Resaltador Pastel Palette (Pastel Highlighters)
+  document.querySelectorAll('.ft-highlight-btn').forEach(btn => {
+    btn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      recordHistoryState();
+      const color = btn.getAttribute('data-color');
+      document.execCommand('hiliteColor', false, color);
+      saveToLocalStorage();
+    });
+  });
+
+  if (ftBtnRemoveHighlight) {
+    ftBtnRemoveHighlight.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      recordHistoryState();
+      document.execCommand('hiliteColor', false, 'transparent');
+      document.execCommand('removeFormat');
+      saveToLocalStorage();
+    });
+  }
+
+  // Text Ink Color
+  document.querySelectorAll('.ft-color-btn').forEach(btn => {
+    btn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      recordHistoryState();
+      const color = btn.getAttribute('data-color');
+      document.execCommand('foreColor', false, color);
+      saveToLocalStorage();
+    });
+  });
+
+  // Text Selection Font Changer
+  if (floatingTextFontSelect) {
+    floatingTextFontSelect.addEventListener('change', (e) => {
+      const font = e.target.value;
+      if (!font) return;
+      recordHistoryState();
+      document.execCommand('fontName', false, font);
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount) {
+        const node = sel.anchorNode?.parentElement;
+        if (node) node.style.fontFamily = `'${font}', cursive, sans-serif`;
+      }
+      saveToLocalStorage();
+      e.target.value = '';
+    });
   }
 
   // Opacity Slider Listener
@@ -1600,7 +2113,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.canvas-block') && !e.target.closest('#canvaContextToolbar') && !e.target.closest('#canvaDrawer') && !e.target.closest('.canva-dock-btn') && !e.target.closest('#floatingTextToolbar')) {
+    if (!e.target.closest('.canvas-block') && !e.target.closest('#canvaContextToolbar') && !e.target.closest('#canvaDrawer') && !e.target.closest('.canva-dock-btn') && !e.target.closest('#floatingTextToolbar') && !e.target.closest('#miniElementToolbar') && !e.target.closest('#floatingTextFormatBar')) {
       deselectElement();
     }
   });
@@ -1786,6 +2299,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         activeDragBlock.style.left = `${newLeft}px`;
         activeDragBlock.style.top = `${newTop}px`;
+        positionMiniElementToolbar(activeDragBlock);
       }
     } else if (isResizingBlock && activeDragBlock) {
       if (e.cancelable) e.preventDefault();
@@ -1793,10 +2307,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const deltaX = (clientX - initialPointerX) / currentZoom;
       const deltaY = (clientY - initialPointerY) / currentZoom;
 
-      const maxAvailableW = currentSheet.clientWidth - (parseFloat(activeDragBlock.style.left) || 0);
-      const maxAvailableH = currentSheet.clientHeight - (parseFloat(activeDragBlock.style.top) || 0);
+      const currentLeft = parseFloat(activeDragBlock.style.left) || 0;
+      const currentTop = parseFloat(activeDragBlock.style.top) || 0;
+      const maxAvailableW = (currentSheet.clientWidth || 794) - currentLeft;
+      const maxAvailableH = (currentSheet.clientHeight || 1123) - currentTop;
 
-      const newWidth = Math.max(80, Math.min(maxAvailableW, blockStartWidth + deltaX));
+      const newWidth = Math.max(60, Math.min(maxAvailableW, blockStartWidth + deltaX));
       const newHeight = Math.max(30, Math.min(maxAvailableH, blockStartHeight + deltaY));
 
       activeDragBlock.style.width = `${newWidth}px`;
@@ -1807,7 +2323,12 @@ document.addEventListener('DOMContentLoaded', () => {
       activeDragBlock.style.flex = 'none';
 
       const img = activeDragBlock.querySelector('img');
-      if (img) img.style.maxHeight = `${Math.max(40, newHeight - 40)}px`;
+      if (img) {
+        img.style.maxHeight = `${Math.max(35, newHeight - 35)}px`;
+        img.style.width = '100%';
+        img.style.objectFit = 'contain';
+      }
+      positionMiniElementToolbar(activeDragBlock);
     }
   };
 
@@ -1849,6 +2370,7 @@ document.addEventListener('DOMContentLoaded', () => {
       activeDragBlock.style.boxShadow = '';
       activeDragBlock.style.opacity = '1';
       activeDragBlock.style.zIndex = `${++maxZIndex}`;
+      positionMiniElementToolbar(activeDragBlock);
       activeDragBlock = null;
       dragOriginSheet = null;
       dragOriginSubarea = null;
@@ -1861,6 +2383,7 @@ document.addEventListener('DOMContentLoaded', () => {
       isResizingBlock = false;
       if (activeDragBlock) {
         activeDragBlock.style.zIndex = `${++maxZIndex}`;
+        positionMiniElementToolbar(activeDragBlock);
       }
       activeDragBlock = null;
       dragOriginSheet = null;
@@ -1896,6 +2419,8 @@ document.addEventListener('DOMContentLoaded', () => {
       selectElement(block);
 
       const currentSheet = block.closest('.a4-page-sheet') || document.querySelector('.a4-page-sheet');
+      detachBlockToAbsolute(block, currentSheet);
+
       const sheetRect = currentSheet.getBoundingClientRect();
       const blockRect = block.getBoundingClientRect();
 
@@ -1951,15 +2476,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function detachBlockToAbsolute(block, currentSheet) {
+    if (!block || !currentSheet) return;
+    if (block.style.position !== 'absolute') {
+      const sheetRect = currentSheet.getBoundingClientRect();
+      const blockRect = block.getBoundingClientRect();
+      const relLeft = (blockRect.left - sheetRect.left) / currentZoom;
+      const relTop = (blockRect.top - sheetRect.top) / currentZoom;
+      const w = blockRect.width / currentZoom;
+      const h = blockRect.height / currentZoom;
+
+      // Retain a lightweight placeholder so sibling cards don't shift or resize
+      const placeholder = document.createElement('div');
+      placeholder.className = 'block-layout-placeholder';
+      placeholder.style.width = `${w}px`;
+      placeholder.style.height = `${h}px`;
+      placeholder.style.visibility = 'hidden';
+      placeholder.style.pointerEvents = 'none';
+      placeholder.style.flexShrink = '0';
+      if (block.parentElement && block.parentElement !== currentSheet) {
+        block.parentElement.insertBefore(placeholder, block);
+      }
+
+      currentSheet.appendChild(block);
+      block.style.position = 'absolute';
+      block.style.left = `${relLeft}px`;
+      block.style.top = `${relTop}px`;
+      block.style.width = `${w}px`;
+      block.style.minWidth = '60px';
+      block.style.maxWidth = 'none';
+      block.style.height = `${h}px`;
+      block.style.minHeight = '30px';
+      block.style.margin = '0';
+      block.style.flex = 'none';
+      block.style.zIndex = `${++maxZIndex}`;
+    }
+  }
+
   function startResizingBlock(block, e) {
     isResizingBlock = true;
     activeDragBlock = block;
+    const currentSheet = block.closest('.a4-page-sheet') || document.querySelector('.a4-page-sheet');
+    detachBlockToAbsolute(block, currentSheet);
+
     const clientX = e.clientX ?? (e.touches && e.touches[0].clientX);
     const clientY = e.clientY ?? (e.touches && e.touches[0].clientY);
     initialPointerX = clientX;
     initialPointerY = clientY;
-    blockStartWidth = block.offsetWidth;
-    blockStartHeight = block.offsetHeight;
+    blockStartWidth = block.offsetWidth / currentZoom;
+    blockStartHeight = block.offsetHeight / currentZoom;
     document.body.style.cursor = 'se-resize';
   }
 
@@ -2028,6 +2593,19 @@ document.addEventListener('DOMContentLoaded', () => {
       newEl.className = 'canvas-block my-2';
 
       switch (type) {
+        case 'box-white':
+          newEl.className = 'canvas-block p-3.5 bg-surface-bright/95 border border-outline-variant/80 rounded-2xl shadow-xs';
+          newEl.innerHTML = `
+            <div class="flex items-center justify-between text-xs font-bold text-primary mb-1">
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">check_box_outline_blank</span> CUADRO PASTEL</span>
+            </div>
+            <p class="font-patrick text-base leading-snug outline-none" contenteditable="true">
+              Escribe aquí tus ideas, conceptos o anotaciones del tema...
+            </p>
+          `;
+          break;
+
+        case 'postit-yellow':
         case 'sticky-yellow':
           newEl.className = 'canvas-block sticky-note p-3 bg-amber-100/95 border-b-2 border-amber-300 rounded-xl shadow-xs text-amber-950 max-w-xs';
           newEl.innerHTML = `
@@ -2037,6 +2615,19 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <p class="font-patrick text-base leading-snug outline-none" contenteditable="true">
               Escribe aquí un punto clave o dato importante para tu examen...
+            </p>
+          `;
+          break;
+
+        case 'postit-purple':
+          newEl.className = 'canvas-block sticky-note p-3 bg-purple-100/95 border-b-2 border-purple-300 rounded-xl shadow-xs text-purple-950 max-w-xs';
+          newEl.innerHTML = `
+            <div class="flex items-center justify-between text-xs font-bold text-purple-900 mb-1">
+              <span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">note_alt</span> EXAMEN / CLAVE</span>
+              <span class="material-symbols-outlined text-xs">star</span>
+            </div>
+            <p class="font-patrick text-base leading-snug outline-none" contenteditable="true">
+              Pregunta fija de examen o concepto prioritario...
             </p>
           `;
           break;
@@ -2054,6 +2645,7 @@ document.addEventListener('DOMContentLoaded', () => {
           `;
           break;
 
+        case 'postit-green':
         case 'sticky-green':
           newEl.className = 'canvas-block sticky-note p-3 bg-emerald-100/95 border-b-2 border-emerald-300 rounded-xl shadow-xs text-emerald-950 max-w-xs';
           newEl.innerHTML = `
@@ -2065,6 +2657,62 @@ document.addEventListener('DOMContentLoaded', () => {
               Idea principal o conclusión del tema...
             </p>
           `;
+          break;
+
+        case 'polaroid':
+          newEl.className = 'canvas-block polaroid-block p-2 bg-surface-bright border border-outline-variant/60 rounded-xl shadow-sm text-center max-w-[210px] transform -rotate-1';
+          newEl.innerHTML = `
+            <div class="w-full h-32 rounded-lg bg-surface-container-high/60 flex flex-col items-center justify-center border border-dashed border-outline-variant relative overflow-hidden group cursor-pointer">
+              <span class="material-symbols-outlined text-2xl text-on-surface-variant">add_photo_alternate</span>
+              <span class="text-[10px] text-on-surface-variant font-bold mt-1">Arrastra o pega imagen</span>
+            </div>
+            <div class="mt-2 font-patrick text-sm font-bold text-on-surface outline-none" contenteditable="true">Pie de foto / Autor</div>
+          `;
+          break;
+
+        case 'mindmap-node':
+          newEl.className = 'canvas-block p-3 bg-surface-bright border border-indigo-200 rounded-2xl shadow-xs max-w-sm';
+          newEl.innerHTML = `
+            <div class="flex items-center justify-center mb-2">
+              <span class="px-3 py-1 bg-indigo-100 text-indigo-900 font-bold text-xs rounded-full border border-indigo-300 outline-none" contenteditable="true">
+                CONCEPTO CENTRAL
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-patrick">
+              <div class="p-2 bg-indigo-50/60 rounded-xl border border-indigo-100 outline-none" contenteditable="true">Rama 1: Idea A</div>
+              <div class="p-2 bg-indigo-50/60 rounded-xl border border-indigo-100 outline-none" contenteditable="true">Rama 2: Idea B</div>
+            </div>
+          `;
+          break;
+
+        case 'washi-pink':
+          newEl.className = 'canvas-block my-1 inline-block';
+          newEl.innerHTML = `<span class="washi-tape-strip washi-pink-grid outline-none" contenteditable="true">🎀 NOTAS IMPORTANTES 🎀</span>`;
+          break;
+
+        case 'washi-mint':
+          newEl.className = 'canvas-block my-1 inline-block';
+          newEl.innerHTML = `<span class="washi-tape-strip washi-mint-dots outline-none" contenteditable="true">🌿 RESUMEN DE CLASE 🌿</span>`;
+          break;
+
+        case 'washi-yellow':
+          newEl.className = 'canvas-block my-1 inline-block';
+          newEl.innerHTML = `<span class="washi-tape-strip washi-yellow-stripes outline-none" contenteditable="true">⭐ PUNTO CLAVE ⭐</span>`;
+          break;
+
+        case 'sticker-important':
+          newEl.className = 'canvas-block my-1 inline-block';
+          newEl.innerHTML = `<span class="study-sticker-badge study-sticker-important outline-none" contenteditable="true"><span class="material-symbols-outlined text-xs">error</span> IMPORTANTE</span>`;
+          break;
+
+        case 'sticker-exam':
+          newEl.className = 'canvas-block my-1 inline-block';
+          newEl.innerHTML = `<span class="study-sticker-badge study-sticker-exam outline-none" contenteditable="true"><span class="material-symbols-outlined text-xs">verified</span> EXAMEN</span>`;
+          break;
+
+        case 'sticker-review':
+          newEl.className = 'canvas-block my-1 inline-block';
+          newEl.innerHTML = `<span class="study-sticker-badge study-sticker-review outline-none" contenteditable="true"><span class="material-symbols-outlined text-xs">update</span> REPASAR</span>`;
           break;
 
         case 'box-definition':
@@ -2392,21 +3040,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function getLiteratureImageSlot(typeLabel, iconName, defaultCaption) {
     const slot = document.createElement('div');
-    slot.className = 'canvas-block literature-image-slot p-2.5 bg-surface-container/70 hover:bg-surface-container border-2 border-dashed border-outline-variant rounded-2xl shadow-xs text-center select-none relative group cursor-pointer my-1';
+    slot.className = 'canvas-block literature-image-slot p-1.5 sm:p-2 bg-surface-container/60 hover:bg-surface-container border-2 border-dashed border-outline-variant/80 rounded-2xl shadow-xs text-center select-none relative group cursor-pointer my-0.5 transition-all';
     slot.innerHTML = `
+      <button class="lit-img-remove-btn absolute top-1 right-1 w-5 h-5 rounded-full bg-surface-bright/90 hover:bg-red-100 hover:text-red-700 text-on-surface-variant flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity z-10" title="Eliminar espacio de imagen">
+        <span class="material-symbols-outlined text-[13px]">close</span>
+      </button>
       <input type="file" accept="image/*" class="lit-img-file-input hidden" />
-      <div class="lit-img-preview-area flex flex-col items-center justify-center p-3 rounded-xl hover:bg-black/5 transition-colors">
-        <span class="material-symbols-outlined text-3xl text-secondary mb-1">${iconName}</span>
-        <span class="text-xs font-bold text-secondary font-sans">${typeLabel}</span>
-        <span class="text-[9px] text-on-surface-variant">(Clic para subir foto)</span>
+      <div class="lit-img-preview-area flex flex-col items-center justify-center py-1 px-2 rounded-xl hover:bg-black/5 transition-colors">
+        <span class="material-symbols-outlined text-lg text-secondary mb-0.5">${iconName}</span>
+        <span class="text-[10px] font-bold text-secondary font-sans leading-tight">${typeLabel}</span>
+        <span class="text-[8px] text-on-surface-variant">(Clic para foto)</span>
       </div>
-      <p contenteditable="true" class="text-center mt-1 outline-none font-bold text-xs font-sans text-on-surface">
+      <p contenteditable="true" class="text-center mt-0.5 outline-none font-bold text-[10px] font-sans text-on-surface leading-tight">
         ${defaultCaption}
       </p>
     `;
 
     const fileInput = slot.querySelector('.lit-img-file-input');
     const previewArea = slot.querySelector('.lit-img-preview-area');
+    const removeBtn = slot.querySelector('.lit-img-remove-btn');
+
+    if (removeBtn) {
+      removeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        slot.remove();
+        saveToLocalStorage();
+      });
+    }
 
     previewArea.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -2419,7 +3079,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const reader = new FileReader();
       reader.onload = (event) => {
         previewArea.innerHTML = `
-          <img src="${event.target.result}" alt="${typeLabel}" class="max-h-36 w-auto max-w-full mx-auto object-contain rounded-xl shadow-xs" />
+          <img src="${event.target.result}" alt="${typeLabel}" class="max-h-28 w-auto max-w-full mx-auto object-contain rounded-xl shadow-xs" />
         `;
         saveToLocalStorage();
       };
@@ -2462,24 +3122,33 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!text) return '';
     let out = text;
 
+    // 0. Clean any previously corrupted tags or remnants
+    out = out.replace(/<em class="font-bold text-on-surface">“hl-kw-yellow”<\/em>/gi, '')
+             .replace(/class="hl-kw-yellow">?/gi, '')
+             .replace(/hl-kw-yellow">?/gi, '');
+
     const hlTag = 'hl-kw-yellow';
 
-    // 1. Triple asterisks (explicit emphasis): highlight with pastel marker
-    out = out.replace(/\*\*\*([^*]+)\*\*\*/g, `<mark class="${hlTag}"><strong><em>$1</em></strong></mark>`);
+    // 1. Format real human quotes FIRST, before generating any HTML tags
+    out = out.replace(/(?:^|[\s(])"([^"<>]{3,120})"(?:$|[\s).,:;!?])/g, (m, p1) => {
+      const prefix = m.startsWith('"') ? '' : m[0];
+      const suffix = m.endsWith('"') ? '' : m[m.length - 1];
+      return `${prefix}<em class='font-bold text-on-surface'>“${p1}”</em>${suffix}`;
+    });
 
-    // 2. Double asterisks (**palabra clave**): HIGHLIGHT with pastel highlighter marker
-    out = out.replace(/\*\*([^*]+)\*\*/g, `<mark class="${hlTag}"><strong>$1</strong></mark>`);
+    // 2. Triple asterisks (explicit emphasis)
+    out = out.replace(/\*\*\*([^*]+)\*\*\*/g, `<mark class='${hlTag}'><strong><em>$1</em></strong></mark>`);
 
-    // 3. Single asterisks (*obra o concepto*): format as stylized title
-    out = out.replace(/\*([^*]+)\*/g, '<em class="font-bold text-on-surface">“$1”</em>');
+    // 3. Double asterisks (**palabra clave**)
+    out = out.replace(/\*\*([^*]+)\*\*/g, `<mark class='${hlTag}'><strong>$1</strong></mark>`);
 
-    // 4. Format literary quotes nicely
-    out = out.replace(/"([^"]{3,120})"/g, '<em class="font-bold text-on-surface">“$1”</em>');
+    // 4. Single asterisks (*obra o concepto*)
+    out = out.replace(/\*([^*]+)\*/g, "<em class='font-bold text-on-surface'>“$1”</em>");
 
-    // 5. Clean up stray markdown artifacts
+    // 5. Clean up stray markdown asterisks
     out = out.replace(/:\*\*/g, ':').replace(/\*\*/g, '').replace(/\*/g, '');
 
-    // 6. Highlight literary genres, movements, and key study concepts automatically
+    // 6. Highlight literary genres, movements, and key study concepts (word-boundary safe, not inside HTML tags)
     const ACADEMIC_TERMS = [
       'novela epistolar', 'romanticismo europeo', 'romanticismo', 'teatro clásico griego', 
       'tragedia griega', 'tragedia', 'epopeya', 'épica griega arcaica', 'épica',
@@ -2490,13 +3159,13 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     ACADEMIC_TERMS.forEach((term) => {
-      const regex = new RegExp(`\\b(${term})\\b`, 'gi');
-      out = out.replace(regex, `<mark class="${hlTag}"><strong>$1</strong></mark>`);
+      const regex = new RegExp(`(?<![<\\w/])\\b(${term})\\b(?![>\\w])`, 'gi');
+      out = out.replace(regex, `<mark class='${hlTag}'><strong>$1</strong></mark>`);
     });
 
-    // 7. Highlight historical dates and centuries (e.g. 496 a. C., siglos VIII y VII a. C.)
-    out = out.replace(/\b(\d{3,4}\s*(?:a\.\s*C\.|d\.\s*C\.|a\.C\.|d\.C\.))\b/gi, `<mark class="${hlTag}"><strong>$1</strong></mark>`);
-    out = out.replace(/\b(siglos?\s+[IVXLCDM]+(?:\s+y\s+[IVXLCDM]+)?(?:\s+a\.\s*C\.|\s+d\.\s*C\.)?)\b/gi, `<mark class="${hlTag}"><strong>$1</strong></mark>`);
+    // 7. Highlight historical dates and centuries
+    out = out.replace(/(?<![<\\w/])\b(\d{3,4}\s*(?:a\.\s*C\.|d\.\s*C\.|a\.C\.|d\.C\.))\b(?![>\\w])/gi, `<mark class='${hlTag}'><strong>$1</strong></mark>`);
+    out = out.replace(/(?<![<\\w/])\b(siglos?\s+[IVXLCDM]+(?:\s+y\s+[IVXLCDM]+)?(?:\s+a\.\s*C\.|\s+d\.\s*C\.)?)\b(?![>\\w])/gi, `<mark class='${hlTag}'><strong>$1</strong></mark>`);
 
     return out;
   }
@@ -2747,10 +3416,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return currentSubarea;
     }
 
-    // Dynamic Element Appender with True Safe A4 Boundary Check (780px for page 1, 860px for continuation)
+    // Dynamic Element Appender with True Safe A4 Boundary Check (970px for page 1, 1010px for continuation)
     function appendWithOverflowCheck(element) {
       currentSubarea.appendChild(element);
-      const limit = (currentPageNum === 1) ? 780 : 860;
+      const limit = (currentPageNum === 1) ? 970 : 1010;
       const usedH = getSubareaUsedHeight(currentSubarea);
       if (usedH > limit && currentSubarea.children.length > 1) {
         currentSubarea.removeChild(element);
@@ -2868,14 +3537,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. RENDER SECTIONS WITH ADAPTIVE STRUCTURAL LAYOUTS & OVERFLOW CHECKS
     const sections = data.sections || [];
-    const isSummaryOrFragment = s => s.title.toLowerCase().includes('resumen') || s.title.toLowerCase().includes('argumento') || s.title.toLowerCase().includes('fragmento');
+    const isSummaryOrFragment = s => {
+      const t = (s.title || '').toLowerCase();
+      return /resumen|argumento|fragmento|s[íi]ntesis|conclusi[óo]n|reflexi[óo]n|valoraci[óo]n|an[áa]lisis\s+general|moraleja|comentario|ep[íi]logo/i.test(t);
+    };
     const nonSummarySections = sections.filter(s => !isSummaryOrFragment(s));
     const summarySections = sections.filter(s => isSummaryOrFragment(s));
+
+    function estimateSectionWeight(sec) {
+      let w = 40;
+      if (sec.paragraph) {
+        w += Math.ceil((sec.paragraph.length || 0) / 45) * 20;
+      }
+      if (sec.items && sec.items.length > 0) {
+        sec.items.forEach(it => {
+          const len = ((it.key || '').length) + ((it.val || '').length);
+          w += Math.max(1, Math.ceil(len / 40)) * 22 + 4;
+        });
+      }
+      return w;
+    }
+
+    function balanceSectionsIntoColumns(sectionsList, numCols = 2) {
+      const cols = Array.from({ length: numCols }, () => []);
+      const colWeights = Array(numCols).fill(0);
+
+      sectionsList.forEach((sec, idx) => {
+        const w = estimateSectionWeight(sec);
+        let minColIdx = 0;
+        for (let c = 1; c < numCols; c++) {
+          if (colWeights[c] < colWeights[minColIdx]) {
+            minColIdx = c;
+          }
+        }
+        cols[minColIdx].push({ sec, originalIdx: idx, weight: w });
+        colWeights[minColIdx] += w;
+      });
+
+      return { cols, colWeights };
+    }
 
     if (currentLayout === 'cornell') {
       // ─── CORNELL METHOD LAYOUT (CLEAN & DIRECT) ───
       const cornellGrid = document.createElement('div');
-      cornellGrid.className = 'grid grid-cols-12 gap-3 my-0.5 border-b-2 border-primary/30 pb-1.5';
+      cornellGrid.className = 'grid grid-cols-12 gap-3 my-0.5 border-b-2 border-primary/30 pb-1.5 items-start';
 
       const cueCol = document.createElement('div');
       cueCol.className = 'col-span-4 flex flex-col gap-2 border-r-2 border-primary/30 pr-2';
@@ -2897,13 +3602,15 @@ document.addEventListener('DOMContentLoaded', () => {
       appendWithOverflowCheck(cornellGrid);
 
       summarySections.forEach((sumSec, sIdx) => {
-        appendWithOverflowCheck(buildSectionCard(sumSec, nonSummarySections.length + sIdx, true));
+        const sumCard = buildSectionCard(sumSec, nonSummarySections.length + sIdx, true);
+        sumCard.classList.add('summary-highlight-card');
+        appendWithOverflowCheck(sumCard);
       });
 
     } else if (currentLayout === 'bento') {
       // ─── BENTO GRID MODULAR LAYOUT (CLEAN & DIRECT) ───
       const bentoGrid = document.createElement('div');
-      bentoGrid.className = 'grid grid-cols-12 gap-3 my-0.5';
+      bentoGrid.className = 'grid grid-cols-12 gap-3 my-0.5 items-start';
 
       nonSummarySections.forEach((sec, idx) => {
         const card = buildSectionCard(sec, idx, false);
@@ -2914,13 +3621,15 @@ document.addEventListener('DOMContentLoaded', () => {
       appendWithOverflowCheck(bentoGrid);
 
       summarySections.forEach((sumSec, sIdx) => {
-        appendWithOverflowCheck(buildSectionCard(sumSec, nonSummarySections.length + sIdx, true));
+        const sumCard = buildSectionCard(sumSec, nonSummarySections.length + sIdx, true);
+        sumCard.classList.add('summary-highlight-card');
+        appendWithOverflowCheck(sumCard);
       });
 
     } else if (currentLayout === 'hierarchy') {
       // ─── HIERARCHY & TREE LAYOUT (CLEAN & DIRECT) ───
       const treeGrid = document.createElement('div');
-      treeGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 my-0.5';
+      treeGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 my-0.5 items-start';
 
       nonSummarySections.forEach((sec, idx) => {
         const card = buildSectionCard(sec, idx, false);
@@ -2929,13 +3638,15 @@ document.addEventListener('DOMContentLoaded', () => {
       appendWithOverflowCheck(treeGrid);
 
       summarySections.forEach((sumSec, sIdx) => {
-        appendWithOverflowCheck(buildSectionCard(sumSec, nonSummarySections.length + sIdx, true));
+        const sumCard = buildSectionCard(sumSec, nonSummarySections.length + sIdx, true);
+        sumCard.classList.add('summary-highlight-card');
+        appendWithOverflowCheck(sumCard);
       });
 
     } else if (currentLayout === 'timeline') {
       // ─── SERPENTINE TIMELINE LAYOUT ───
       const timeGrid = document.createElement('div');
-      timeGrid.className = 'grid grid-cols-2 md:grid-cols-3 gap-2.5 my-0.5';
+      timeGrid.className = 'grid grid-cols-2 md:grid-cols-3 gap-2.5 my-0.5 items-start';
 
       sections.forEach((sec, idx) => {
         const card = document.createElement('div');
@@ -3030,16 +3741,16 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (currentLayout === 'literature_vintage') {
       // ─── 1. PERGAMINO ROMÁNTICO VINTAGE (2 FOTOS CON CINTA Y BIOGRAFÍA) ───
       const topVintageRow = document.createElement('div');
-      topVintageRow.className = 'grid grid-cols-12 gap-3 my-0.5';
+      topVintageRow.className = 'grid grid-cols-12 gap-3 my-0.5 items-start';
 
       const leftImgCol = document.createElement('div');
-      leftImgCol.className = 'col-span-5 flex flex-col gap-2';
+      leftImgCol.className = 'col-span-4 flex flex-col gap-2';
       leftImgCol.appendChild(getLiteratureImageSlot('Busto / Foto del Autor', 'account_box', 'Autor de la Obra'));
       leftImgCol.appendChild(getLiteratureImageSlot('Portada del Libro', 'auto_stories', `${data.title}`));
       topVintageRow.appendChild(leftImgCol);
 
       const rightBioCol = document.createElement('div');
-      rightBioCol.className = 'col-span-7 flex flex-col gap-2';
+      rightBioCol.className = 'col-span-8 flex flex-col gap-2';
       const firstSecs = nonSummarySections.slice(0, Math.min(2, nonSummarySections.length));
       firstSecs.forEach((sec, idx) => {
         rightBioCol.appendChild(buildSectionCard(sec, idx, false));
@@ -3049,22 +3760,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const remSecs = nonSummarySections.slice(2);
       if (remSecs.length > 0) {
+        const { cols } = balanceSectionsIntoColumns(remSecs, 2);
         const remGrid = document.createElement('div');
-        remGrid.className = 'grid grid-cols-2 gap-3 my-0.5';
-        remSecs.forEach((sec, idx) => {
-          remGrid.appendChild(buildSectionCard(sec, idx + 2, false));
+        remGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 my-0.5 items-start';
+        cols.forEach((colItems) => {
+          const colDiv = document.createElement('div');
+          colDiv.className = 'flex flex-col gap-2.5 min-w-0';
+          colItems.forEach(item => {
+            colDiv.appendChild(buildSectionCard(item.sec, item.originalIdx + 2, false));
+          });
+          remGrid.appendChild(colDiv);
         });
         appendWithOverflowCheck(remGrid);
       }
 
       summarySections.forEach((sumSec, sIdx) => {
-        appendWithOverflowCheck(buildSectionCard(sumSec, nonSummarySections.length + sIdx, true));
+        const sumCard = buildSectionCard(sumSec, nonSummarySections.length + sIdx, true);
+        sumCard.classList.add('summary-highlight-card');
+        appendWithOverflowCheck(sumCard);
       });
 
     } else if (currentLayout === 'literature_split') {
       // ─── 2. TEATRO & ÉXODO (FOTO AUTOR EN BIO + FOTO PORTADA/ESCENA EN RESUMEN) ───
       const topRow = document.createElement('div');
-      topRow.className = 'grid grid-cols-12 gap-3 my-0.5';
+      topRow.className = 'grid grid-cols-12 gap-3 my-0.5 items-start';
       const authorCol = document.createElement('div');
       authorCol.className = 'col-span-4';
       authorCol.appendChild(getLiteratureImageSlot('Busto del Autor', 'account_box', `${data.author || 'Autor'}`));
@@ -3078,20 +3797,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const midSecs = nonSummarySections.slice(1);
       if (midSecs.length > 0) {
+        const { cols } = balanceSectionsIntoColumns(midSecs, 2);
         const midGrid = document.createElement('div');
-        midGrid.className = 'grid grid-cols-2 gap-3 my-0.5';
-        midSecs.forEach((sec, idx) => {
-          midGrid.appendChild(buildSectionCard(sec, idx + 1, false));
+        midGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3 my-0.5 items-start';
+        cols.forEach((colItems) => {
+          const colDiv = document.createElement('div');
+          colDiv.className = 'flex flex-col gap-2.5 min-w-0';
+          colItems.forEach(item => {
+            colDiv.appendChild(buildSectionCard(item.sec, item.originalIdx + 1, false));
+          });
+          midGrid.appendChild(colDiv);
         });
         appendWithOverflowCheck(midGrid);
       }
 
       summarySections.forEach((sumSec, sIdx) => {
         const sumRow = document.createElement('div');
-        sumRow.className = 'grid grid-cols-12 gap-3 my-0.5';
+        sumRow.className = 'grid grid-cols-12 gap-3 my-0.5 items-start';
         const sumCardCol = document.createElement('div');
         sumCardCol.className = 'col-span-8';
-        sumCardCol.appendChild(buildSectionCard(sumSec, nonSummarySections.length + sIdx, true));
+        const sumCard = buildSectionCard(sumSec, nonSummarySections.length + sIdx, true);
+        sumCard.classList.add('summary-highlight-card');
+        sumCardCol.appendChild(sumCard);
         sumRow.appendChild(sumCardCol);
 
         const coverCol = document.createElement('div');
@@ -3102,37 +3829,41 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
     } else {
-      // ─── 3. CLÁSICO & MOODBOARD (2 FOTOS ARRIBA + 2 COLUMNAS DE ANÁLISIS) ───
+      // ─── 3. CLÁSICO & DIRECT (2 FOTOS COMPACTAS + COLUMNAS BALANCEADAS + SÍNTESIS FULL-WIDTH) ───
       if (currentLayout === 'literature' || currentLayout === 'literature_moodboard') {
         const litRow = document.createElement('div');
-        litRow.className = 'grid grid-cols-2 gap-3 my-0.5';
+        litRow.className = 'grid grid-cols-2 gap-2.5 my-0.5 items-start';
         litRow.appendChild(getLiteratureImageSlot('Busto / Foto del Autor', 'account_box', 'Autor de la Obra'));
         litRow.appendChild(getLiteratureImageSlot('Portada de la Obra', 'auto_stories', `${data.title} • Obra Cumbre`));
         appendWithOverflowCheck(litRow);
       }
 
-      const twoColGrid = document.createElement('div');
-      twoColGrid.className = 'grid grid-cols-2 gap-3 my-0.5';
+      if (nonSummarySections.length === 1) {
+        appendWithOverflowCheck(buildSectionCard(nonSummarySections[0], 0, true));
+      } else if (nonSummarySections.length > 1) {
+        const numCols = (currentOrientation === 'horizontal' && nonSummarySections.length >= 3) ? 3 : 2;
+        const { cols } = balanceSectionsIntoColumns(nonSummarySections, numCols);
 
-      const leftCol = document.createElement('div');
-      leftCol.className = 'flex flex-col gap-2.5';
-      const rightCol = document.createElement('div');
-      rightCol.className = 'flex flex-col gap-2.5';
+        const multiColGrid = document.createElement('div');
+        multiColGrid.className = `grid grid-cols-1 md:grid-cols-${numCols} gap-3 my-0.5 items-start`;
 
-      const mid = Math.ceil(nonSummarySections.length / 2);
-      nonSummarySections.slice(0, mid).forEach((sec, idx) => {
-        leftCol.appendChild(buildSectionCard(sec, idx, false));
-      });
-      nonSummarySections.slice(mid).forEach((sec, idx) => {
-        rightCol.appendChild(buildSectionCard(sec, mid + idx, false));
-      });
+        cols.forEach((colItems) => {
+          const colDiv = document.createElement('div');
+          colDiv.className = 'flex flex-col gap-2.5 min-w-0';
+          colItems.forEach(item => {
+            colDiv.appendChild(buildSectionCard(item.sec, item.originalIdx, false));
+          });
+          multiColGrid.appendChild(colDiv);
+        });
 
-      twoColGrid.appendChild(leftCol);
-      twoColGrid.appendChild(rightCol);
-      appendWithOverflowCheck(twoColGrid);
+        appendWithOverflowCheck(multiColGrid);
+      }
 
+      // Render summary & synthesis sections nicely spanned across the bottom
       summarySections.forEach((sumSec, sIdx) => {
-        appendWithOverflowCheck(buildSectionCard(sumSec, nonSummarySections.length + sIdx, true));
+        const sumCard = buildSectionCard(sumSec, nonSummarySections.length + sIdx, true);
+        sumCard.classList.add('summary-highlight-card');
+        appendWithOverflowCheck(sumCard);
       });
     }
 
@@ -3155,6 +3886,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (noteTitleInput && data.title) noteTitleInput.value = `${data.title} — Apunte A4`;
     pruneEmptyPages();
+    if (isAutoFitActive) autoFitSheet(false);
+    else updateContainerWrapperDimensions();
   }
 
   function buildSectionCard(sec, idx, isFullWidth) {
@@ -3164,7 +3897,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const iconName = icons[idx % icons.length];
 
     const card = document.createElement('div');
-    card.className = `canvas-block gn-study-box p-3 bg-transparent border-0 select-text ${isFullWidth ? 'w-full my-1' : ''}`;
+    card.className = `canvas-block gn-study-box p-2.5 bg-transparent border-0 select-text ${isFullWidth ? 'w-full my-1 summary-highlight-card' : 'my-0.5'}`;
 
     let contentHtml = '';
 
@@ -3173,8 +3906,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const useSecondary = (itemIdx % 2 === 1);
         if (it.key) {
           return `
-            <li class="gn-note-item text-sm leading-snug outline-none list-none w-full" contenteditable="true">
-              <span class="gn-bullet-dot"></span>
+            <li class="gn-note-item text-[13px] leading-snug outline-none list-none w-full flex items-start gap-1.5" contenteditable="true">
+              <span class="gn-bullet-dot shrink-0 mt-1"></span>
               <span class="flex-1 min-w-0 break-words">
                 <strong class="font-bold text-on-surface tracking-wide mr-1">${it.key}:</strong>
                 <span>${autoHighlightKeywords(it.val, useSecondary)}</span>
@@ -3183,8 +3916,8 @@ document.addEventListener('DOMContentLoaded', () => {
           `;
         } else {
           return `
-            <li class="gn-note-item text-sm leading-snug outline-none list-none w-full" contenteditable="true">
-              <span class="gn-bullet-dot"></span>
+            <li class="gn-note-item text-[13px] leading-snug outline-none list-none w-full flex items-start gap-1.5" contenteditable="true">
+              <span class="gn-bullet-dot shrink-0 mt-1"></span>
               <span class="flex-1 min-w-0 break-words">
                 <span>${autoHighlightKeywords(it.val, useSecondary)}</span>
               </span>
@@ -3202,15 +3935,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (sec.paragraph) {
       contentHtml += `
-        <p class="text-on-surface font-patrick text-base leading-relaxed mt-1 outline-none break-words" contenteditable="true">
+        <p class="text-on-surface font-patrick text-sm leading-snug mt-1 outline-none break-words" contenteditable="true">
           ${autoHighlightKeywords(sec.paragraph, false)}
         </p>
       `;
     }
 
     card.innerHTML = `
-      <div class="flex items-center gap-1.5 mb-1.5">
-        <span class="gn-pill gn-pill-${pillColor} flex items-center gap-1">
+      <div class="flex items-center gap-1 mb-1">
+        <span class="gn-pill gn-pill-${pillColor} flex items-center gap-1 text-[10px]">
           <span class="material-symbols-outlined text-xs">${iconName}</span>
           <span>${sec.title.toUpperCase()}</span>
         </span>
@@ -3338,8 +4071,8 @@ Tebas sufre una peste y el oráculo advierte que cesará al castigar al asesino 
     });
   }
 
-  function transformRawTextToNote() {
-    const text = rawTextInput.value.trim();
+  function transformRawTextToNote(customText) {
+    const text = (typeof customText === 'string' ? customText : (rawTextInput ? rawTextInput.value : '')).trim();
     if (!text) {
       showToast('Por favor escribe o pega algún apunte primero');
       if (rawTextInput) rawTextInput.focus();
@@ -3393,12 +4126,20 @@ Tebas sufre una peste y el oráculo advierte que cesará al castigar al asesino 
     });
   }
 
-  // High-Definition Zero-Drift Page Sheet Rasterizer (html-to-image Browser Engine)
+  // ══════════════════════════════════════════════════════════════════
+  // 18. EXPORT ENGINE (ULTRA-RESILIENT PDF & PNG WITH ZERO SHIFT)
+  // ══════════════════════════════════════════════════════════════════
+
+  // High-Definition Zero-Drift Page Sheet Rasterizer (Multi-Engine with Drawing Layer Composition)
   async function renderPageSheetToCanvas(pageEl, scale = 2) {
-    await document.fonts.ready;
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+    } catch {}
 
     const filterFn = (node) => {
-      if (!node.classList) return true;
+      if (!node || !node.classList) return true;
       if (node.classList.contains('block-drag-bar')) return false;
       if (node.classList.contains('block-resize-handle')) return false;
       if (node.classList.contains('block-delete-btn')) return false;
@@ -3406,23 +4147,43 @@ Tebas sufre una peste y el oráculo advierte que cesará al castigar al asesino 
       return true;
     };
 
-    if (window.htmlToImage) {
+    let renderedCanvas = null;
+
+    // Engine A: html2canvas (most reliable for canvas elements, borders & custom layout styles)
+    if (window.html2canvas) {
       try {
-        const canvas = await window.htmlToImage.toCanvas(pageEl, {
+        renderedCanvas = await window.html2canvas(pageEl, {
+          scale: scale,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: pageEl.scrollWidth || 1200,
+          ignoreElements: (node) => !filterFn(node)
+        });
+      } catch (h2cErr) {
+        console.warn('html2canvas rasterization notice:', h2cErr);
+      }
+    }
+
+    // Engine B: html-to-image fallback
+    if (!renderedCanvas && window.htmlToImage) {
+      try {
+        renderedCanvas = await window.htmlToImage.toCanvas(pageEl, {
           pixelRatio: scale,
           backgroundColor: '#ffffff',
           filter: filterFn,
           cacheBust: false
         });
-        return canvas;
-      } catch (err) {
-        console.warn('htmlToImage toCanvas error, falling back to toPng:', err);
+      } catch (h2iErr) {
+        console.warn('htmlToImage toCanvas fallback:', h2iErr);
         try {
           const dataUrl = await window.htmlToImage.toPng(pageEl, {
             pixelRatio: scale,
             backgroundColor: '#ffffff',
-            filter: filterFn,
-            cacheBust: false
+            filter: filterFn
           });
           const img = new Image();
           await new Promise((res, rej) => {
@@ -3430,29 +4191,33 @@ Tebas sufre una peste y el oráculo advierte que cesará al castigar al asesino 
             img.onerror = rej;
             img.src = dataUrl;
           });
-          const c = document.createElement('canvas');
-          c.width = img.width;
-          c.height = img.height;
-          const ctx = c.getContext('2d');
+          renderedCanvas = document.createElement('canvas');
+          renderedCanvas.width = img.width;
+          renderedCanvas.height = img.height;
+          const ctx = renderedCanvas.getContext('2d');
           ctx.drawImage(img, 0, 0);
-          return c;
-        } catch (e2) {
-          console.error('htmlToImage completely failed:', e2);
+        } catch (h2iPngErr) {
+          console.error('All raster engines failed:', h2iPngErr);
         }
       }
     }
 
-    // Fallback to html2canvas if htmlToImage is not reachable
-    return html2canvas(pageEl, {
-      scale: scale,
-      useCORS: true,
-      allowTaint: true,
-      backgroundColor: '#ffffff',
-      logging: false,
-      scrollX: 0,
-      scrollY: 0,
-      windowWidth: 1200
-    });
+    if (!renderedCanvas) {
+      throw new Error('No se pudo rasterizar el lienzo para la exportación.');
+    }
+
+    // Explicitly composite the GoodNotes drawing canvas so hand drawings are never lost
+    const drawingCanvas = pageEl.querySelector('.page-drawing-canvas');
+    if (drawingCanvas && drawingCanvas.width > 0 && drawingCanvas.height > 0) {
+      try {
+        const ctx = renderedCanvas.getContext('2d');
+        ctx.drawImage(drawingCanvas, 0, 0, renderedCanvas.width, renderedCanvas.height);
+      } catch (drawErr) {
+        console.warn('Compositing drawing canvas notice:', drawErr);
+      }
+    }
+
+    return renderedCanvas;
   }
 
   // PDF Export
@@ -3460,31 +4225,52 @@ Tebas sufre una peste y el oráculo advierte que cesará al castigar al asesino 
     exportPdfBtn.addEventListener('click', async () => {
       exportDropdown.classList.add('hidden');
       deselectElement();
-      showToast('Generando PDF A4 de alta definición (100% Sin Desfase)...');
+      showToast('Generando PDF A4 de alta definición...');
 
       const pages = Array.from(document.querySelectorAll('.a4-page-sheet'));
-      if (!pages.length) return;
-
-      const { jsPDF } = window.jspdf;
-      const isHoriz = currentOrientation === 'horizontal';
-      const pdf = new jsPDF(isHoriz ? 'l' : 'p', 'mm', 'a4');
-
-      const prevTransform = pagesContainer.style.transform;
-      pagesContainer.style.transform = 'scale(1)';
-      document.body.offsetHeight; // Force reflow
-      await new Promise(r => setTimeout(r, 120));
-
-      for (let i = 0; i < pages.length; i++) {
-        if (i > 0) pdf.addPage('a4', isHoriz ? 'l' : 'p');
-        const pageEl = pages[i];
-        const canvas = await renderPageSheetToCanvas(pageEl, 2);
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        pdf.addImage(imgData, 'JPEG', 0, 0, isHoriz ? 297 : 210, isHoriz ? 210 : 297, undefined, 'FAST');
+      if (!pages.length) {
+        showToast('No hay páginas para exportar');
+        return;
       }
 
-      pagesContainer.style.transform = prevTransform;
-      pdf.save(`${noteTitleInput ? noteTitleInput.value : 'Apunte_Jonsu'}.pdf`);
-      showToast('📄 PDF descargado con éxito');
+      exportPdfBtn.disabled = true;
+      const prevTransform = pagesContainer.style.transform;
+
+      try {
+        pagesContainer.style.transform = 'scale(1)';
+        document.body.offsetHeight; // Force reflow
+        await new Promise(r => setTimeout(r, 120));
+
+        const jsPDFClass = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+        if (!jsPDFClass) {
+          throw new Error('Librería jsPDF no disponible en la ventana');
+        }
+
+        const isHoriz = currentOrientation === 'horizontal';
+        const pdf = new jsPDFClass(isHoriz ? 'l' : 'p', 'mm', 'a4');
+
+        for (let i = 0; i < pages.length; i++) {
+          showToast(`Procesando página ${i + 1} de ${pages.length}...`);
+          if (i > 0) pdf.addPage('a4', isHoriz ? 'l' : 'p');
+          const pageEl = pages[i];
+          const canvas = await renderPageSheetToCanvas(pageEl, 2);
+          const imgData = canvas.toDataURL('image/jpeg', 0.95);
+          pdf.addImage(imgData, 'JPEG', 0, 0, isHoriz ? 297 : 210, isHoriz ? 210 : 297, undefined, 'FAST');
+        }
+
+        const fileName = (noteTitleInput && noteTitleInput.value.trim()) ? `${noteTitleInput.value.trim()}.pdf` : 'Apunte_Jonsu.pdf';
+        pdf.save(fileName);
+        showToast('📄 PDF descargado con éxito');
+      } catch (err) {
+        console.error('Error al exportar PDF:', err);
+        showToast('Abriendo vista de impresión vectorial A4 (alternativa sin pérdida)...');
+        setTimeout(() => {
+          window.print();
+        }, 300);
+      } finally {
+        pagesContainer.style.transform = prevTransform;
+        exportPdfBtn.disabled = false;
+      }
     });
   }
 
@@ -3496,50 +4282,752 @@ Tebas sufre una peste y el oráculo advierte que cesará al castigar al asesino 
       showToast('Generando imagen HD (100% Sin Desfase)...');
 
       const pageEl = document.querySelector('.a4-page-sheet');
-      if (!pageEl) return;
+      if (!pageEl) {
+        showToast('No hay página disponible');
+        return;
+      }
 
+      exportPngBtn.disabled = true;
       const prevTransform = pagesContainer.style.transform;
-      pagesContainer.style.transform = 'scale(1)';
-      document.body.offsetHeight; // Force reflow
-      await new Promise(r => setTimeout(r, 120));
-
-      const filterFn = (node) => {
-        if (!node.classList) return true;
-        if (node.classList.contains('block-drag-bar')) return false;
-        if (node.classList.contains('block-resize-handle')) return false;
-        if (node.classList.contains('block-delete-btn')) return false;
-        if (node.classList.contains('page-print-guide')) return false;
-        return true;
-      };
 
       try {
-        let pngDataUrl = '';
-        if (window.htmlToImage) {
-          pngDataUrl = await window.htmlToImage.toPng(pageEl, {
-            pixelRatio: 2,
-            backgroundColor: '#ffffff',
-            filter: filterFn
-          });
-        } else {
-          const canvas = await renderPageSheetToCanvas(pageEl, 2);
-          pngDataUrl = canvas.toDataURL('image/png');
-        }
+        pagesContainer.style.transform = 'scale(1)';
+        document.body.offsetHeight; // Force reflow
+        await new Promise(r => setTimeout(r, 120));
 
-        pagesContainer.style.transform = prevTransform;
+        const canvas = await renderPageSheetToCanvas(pageEl, 2);
+        const pngDataUrl = canvas.toDataURL('image/png');
+
         const link = document.createElement('a');
         link.download = `${noteTitleInput ? noteTitleInput.value : 'Apunte_Jonsu'}.png`;
         link.href = pngDataUrl;
         link.click();
         showToast('✨ Imagen HD descargada (100% Sin Desfase)');
       } catch (err) {
-        pagesContainer.style.transform = prevTransform;
-        console.error(err);
+        console.error('Error al exportar PNG:', err);
         showToast('Error al exportar PNG');
+      } finally {
+        pagesContainer.style.transform = prevTransform;
+        exportPngBtn.disabled = false;
       }
     });
   }
 
-  // Google Drive Modal
+  // ══════════════════════════════════════════════════════════════════
+  // 19. PROJECT SERIALIZATION & GOOGLE DRIVE / .JONSU FILE ENGINE
+  // ══════════════════════════════════════════════════════════════════
+
+  function serializeCurrentProject() {
+    const pages = [];
+    document.querySelectorAll('.a4-page-sheet').forEach((pageEl, pIdx) => {
+      const blocks = [];
+      pageEl.querySelectorAll('.canvas-block').forEach((block) => {
+        // Clone block to remove selection handles before serializing
+        const clone = block.cloneNode(true);
+        clone.querySelectorAll('.block-drag-bar, .block-resize-handle, .block-delete-btn').forEach(el => el.remove());
+        clone.classList.remove('active-block-selected');
+
+        blocks.push({
+          id: block.id || `block_${Date.now()}_${Math.random()}`,
+          left: block.style.left || '',
+          top: block.style.top || '',
+          width: block.style.width || '',
+          height: block.style.height || '',
+          zIndex: block.style.zIndex || '',
+          transform: block.style.transform || '',
+          opacity: block.style.opacity || '',
+          className: clone.className,
+          innerHTML: clone.innerHTML
+        });
+      });
+
+      const drawingCanvas = pageEl.querySelector('.page-drawing-canvas');
+      let drawingDataUrl = '';
+      if (drawingCanvas && drawingCanvas.width > 0 && drawingCanvas.height > 0) {
+        try {
+          drawingDataUrl = drawingCanvas.toDataURL('image/png');
+        } catch (e) {
+          console.warn('Cannot serialize drawing canvas:', e);
+        }
+      }
+
+      pages.push({
+        pageNumber: pIdx + 1,
+        blocks: blocks,
+        drawingDataUrl: drawingDataUrl,
+        hasDrawing: pageEl.getAttribute('data-has-drawing') === 'true'
+      });
+    });
+
+    return {
+      version: '2.0',
+      app: 'Jonsu Canva & GoodNotes Studio A4',
+      title: (noteTitleInput ? noteTitleInput.value : 'Apunte_Jonsu'),
+      orientation: currentOrientation,
+      gridMode: currentGridMode,
+      theme: currentTheme,
+      pattern: currentPattern,
+      autoDesign: currentAutoDesign,
+      layout: currentLayout,
+      fontFamily: currentFontFamily,
+      fontScope: currentFontScope,
+      savedAt: new Date().toISOString(),
+      pages: pages
+    };
+  }
+
+  function loadSerializedProject(projectData) {
+    if (!projectData) return;
+
+    try {
+      if (projectData.title && noteTitleInput) {
+        noteTitleInput.value = projectData.title;
+      }
+      if (projectData.orientation) {
+        setOrientation(projectData.orientation);
+      }
+      if (projectData.gridMode) {
+        applyGridMode(projectData.gridMode);
+      }
+      if (projectData.theme) {
+        setColorTheme(projectData.theme);
+      }
+      if (projectData.pattern) {
+        setPaperPattern(projectData.pattern);
+      }
+      if (projectData.fontFamily) {
+        currentFontFamily = projectData.fontFamily;
+      }
+
+      // Recreate pages
+      pagesContainer.innerHTML = '';
+      pageCount = 0;
+
+      if (Array.isArray(projectData.pages) && projectData.pages.length > 0) {
+        projectData.pages.forEach((pData) => {
+          const pageEl = createPageSheet();
+          const subarea = pageEl.querySelector('.canvas-elements-subarea') || pageEl;
+          subarea.innerHTML = '';
+
+          if (Array.isArray(pData.blocks)) {
+            pData.blocks.forEach((bData) => {
+              const block = document.createElement('div');
+              block.id = bData.id || `block_${Date.now()}`;
+              block.className = bData.className || 'canvas-block p-3 bg-surface-bright/95 border border-outline-variant/60 rounded-xl shadow-xs';
+              if (bData.left) block.style.left = bData.left;
+              if (bData.top) block.style.top = bData.top;
+              if (bData.width) block.style.width = bData.width;
+              if (bData.height) block.style.height = bData.height;
+              if (bData.zIndex) block.style.zIndex = bData.zIndex;
+              if (bData.transform) block.style.transform = bData.transform;
+              if (bData.opacity) block.style.opacity = bData.opacity;
+              block.innerHTML = bData.innerHTML;
+
+              block.querySelectorAll('.block-drag-bar, .block-resize-handle, .block-delete-btn').forEach(el => el.remove());
+              block.classList.remove('active-block-selected');
+
+              attachBlockEvents(block);
+              subarea.appendChild(block);
+            });
+          }
+
+          // Restore drawing ink
+          if (pData.drawingDataUrl) {
+            const canvas = pageEl.querySelector('.page-drawing-canvas');
+            if (canvas) {
+              const img = new Image();
+              img.onload = () => {
+                const ctx = canvas.getContext('2d');
+                const targetW = canvas.width / (window.devicePixelRatio || 1);
+                const targetH = canvas.height / (window.devicePixelRatio || 1);
+                ctx.drawImage(img, 0, 0, targetW, targetH);
+              };
+              img.src = pData.drawingDataUrl;
+              pageEl.setAttribute('data-has-drawing', 'true');
+            }
+          }
+
+          pagesContainer.appendChild(pageEl);
+        });
+      } else if (projectData.noteData) {
+        renderAestheticNote(projectData.noteData);
+      }
+
+      showToast('✅ Proyecto editable restaurado con éxito. ¡Listo para seguir editando!');
+      recordHistoryState();
+      saveToLocalStorage();
+    } catch (err) {
+      console.error('Error loading project:', err);
+      showToast('Error al leer el archivo de proyecto');
+    }
+  }
+
+  function handleSaveJonsuFile() {
+    const project = serializeCurrentProject();
+    const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const title = (noteTitleInput && noteTitleInput.value.trim()) || 'Apunte_Jonsu';
+    a.download = `${title}.jonsu`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+    if (googleDriveModal) googleDriveModal.classList.add('hidden');
+    if (exportDropdown) exportDropdown.classList.add('hidden');
+    showToast('💾 Archivo editable (.jonsu) guardado');
+  }
+
+  function handleOpenJonsuFileInput(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        loadSerializedProject(parsed);
+        if (googleDriveModal) googleDriveModal.classList.add('hidden');
+        if (exportDropdown) exportDropdown.classList.add('hidden');
+      } catch (err) {
+        console.error('JSON parse error:', err);
+        showToast('El archivo seleccionado no es un .jonsu válido');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // ══════════════════════════════════════════════════════════════════
+  // GOOGLE DRIVE REAL INTEGRATION (CLIENT-SIDE AUTH & REST SYNC)
+  // ══════════════════════════════════════════════════════════════════
+  const firebaseConfig = {
+    apiKey: "AIzaSyCayHcnl2eQjtxZsGUt_9LjztaD70C5dcI",
+    authDomain: "gen-lang-client-0730014377.firebaseapp.com",
+    projectId: "gen-lang-client-0730014377",
+    appId: "1:522228971332:web:cb676678c3c07c03fb0911"
+  };
+
+  let googleDriveAccessToken = null;
+  let currentDriveUser = null;
+  let pendingDeleteFileId = null;
+
+  // Initialize Firebase client
+  if (typeof window !== 'undefined' && window.firebase) {
+    try {
+      if (!firebase.apps || !firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      firebase.auth().onAuthStateChanged(async (user) => {
+        if (user) {
+          currentDriveUser = user;
+          try {
+            const token = await user.getIdToken();
+            if (!googleDriveAccessToken) googleDriveAccessToken = token;
+          } catch (te) {
+            console.warn('Could not retrieve token on state change:', te);
+          }
+          updateDriveUIState(true);
+        } else {
+          currentDriveUser = null;
+          googleDriveAccessToken = null;
+          updateDriveUIState(false);
+        }
+      });
+    } catch (e) {
+      console.warn('Firebase init warning:', e);
+    }
+  }
+
+  function updateDriveUIState(isConnected) {
+    const driveBadgeStatus = document.getElementById('driveBadgeStatus');
+    const driveAuthDisconnected = document.getElementById('driveAuthDisconnected');
+    const driveAuthConnected = document.getElementById('driveAuthConnected');
+    const driveUserAvatar = document.getElementById('driveUserAvatar');
+    const driveUserName = document.getElementById('driveUserName');
+    const driveUserEmail = document.getElementById('driveUserEmail');
+    const topDriveBtnLabel = document.getElementById('topDriveBtnLabel');
+    const topDriveDot = document.getElementById('topDriveDot');
+    const modalDriveAccountInfo = document.getElementById('modalDriveAccountInfo');
+
+    if (isConnected && currentDriveUser) {
+      if (driveBadgeStatus) {
+        driveBadgeStatus.textContent = 'Conectado';
+        driveBadgeStatus.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+      }
+      if (driveAuthDisconnected) driveAuthDisconnected.classList.add('hidden');
+      if (driveAuthConnected) driveAuthConnected.classList.remove('hidden');
+      if (driveUserAvatar) driveUserAvatar.src = currentDriveUser.photoURL || 'https://lh3.googleusercontent.com/a/default-user';
+      if (driveUserName) driveUserName.textContent = currentDriveUser.displayName || 'Usuario Google';
+      if (driveUserEmail) driveUserEmail.textContent = currentDriveUser.email || '';
+      if (modalDriveAccountInfo) modalDriveAccountInfo.textContent = `Conectado: ${currentDriveUser.email}`;
+      if (topDriveBtnLabel) topDriveBtnLabel.textContent = (currentDriveUser.displayName ? currentDriveUser.displayName.split(' ')[0] : 'Drive');
+      if (topDriveDot) topDriveDot.classList.remove('hidden');
+    } else {
+      if (driveBadgeStatus) {
+        driveBadgeStatus.textContent = 'Desconectado';
+        driveBadgeStatus.className = 'text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
+      }
+      if (driveAuthDisconnected) driveAuthDisconnected.classList.remove('hidden');
+      if (driveAuthConnected) driveAuthConnected.classList.add('hidden');
+      if (modalDriveAccountInfo) modalDriveAccountInfo.textContent = 'No conectado a Google Drive';
+      if (topDriveBtnLabel) topDriveBtnLabel.textContent = 'Google Drive';
+      if (topDriveDot) topDriveDot.classList.add('hidden');
+    }
+  }
+
+  async function signInWithGoogleDrive() {
+    if (!window.firebase) {
+      showToast('SDK de Google / Firebase no disponible');
+      return;
+    }
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.addScope('https://www.googleapis.com/auth/drive.file');
+    provider.setCustomParameters({ prompt: 'select_account' });
+
+    try {
+      showToast('Conectando con Google Drive...');
+      const result = await firebase.auth().signInWithPopup(provider);
+      currentDriveUser = result.user;
+      if (result.credential && result.credential.accessToken) {
+        googleDriveAccessToken = result.credential.accessToken;
+      } else {
+        googleDriveAccessToken = await result.user.getIdToken();
+      }
+      updateDriveUIState(true);
+      showToast(`✅ Conectado como ${currentDriveUser.displayName || currentDriveUser.email}`);
+      loadDriveFiles();
+      loadDriveActivity();
+      logActivityToDrive('Inicio de sesión', `Conectado a Google Drive como ${currentDriveUser.email}`);
+    } catch (err) {
+      console.error('Google Sign-In Error:', err);
+      showToast('Error al conectar con Google: ' + (err.message || 'operación cancelada'));
+    }
+  }
+
+  async function signOutGoogleDrive() {
+    try {
+      if (window.firebase && firebase.apps.length) {
+        await firebase.auth().signOut();
+      }
+    } catch (e) {}
+    googleDriveAccessToken = null;
+    currentDriveUser = null;
+    updateDriveUIState(false);
+    showToast('Sesión de Google Drive cerrada');
+  }
+
+  async function logActivityToDrive(action, detail = '', title = '') {
+    if (!googleDriveAccessToken) return;
+    try {
+      await fetch('/api/drive/log-activity', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${googleDriveAccessToken}`
+        },
+        body: JSON.stringify({
+          action,
+          detail,
+          title: title || (noteTitleInput ? noteTitleInput.value : 'Apunte Jonsu')
+        })
+      });
+    } catch (err) {
+      console.warn('Could not log activity to Drive:', err);
+    }
+  }
+
+  async function saveCurrentProjectToDrive(silent = false) {
+    if (!googleDriveAccessToken) {
+      showToast('Inicia sesión en Google Drive primero');
+      await signInWithGoogleDrive();
+      if (!googleDriveAccessToken) return;
+    }
+
+    const title = (noteTitleInput && noteTitleInput.value.trim()) || 'Apunte_Jonsu';
+    const filename = `${title}.jonsu`;
+    const noteData = serializeCurrentProject();
+
+    if (!silent) showToast('☁️ Guardando en tu Google Drive...');
+
+    try {
+      const res = await fetch('/api/drive/save', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${googleDriveAccessToken}`
+        },
+        body: JSON.stringify({
+          filename,
+          noteData,
+          description: `Cuaderno ${title} con ${pageCount} página(s) y notas editables`
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        if (res.status === 401 || res.status === 403) {
+          showToast('Tu sesión de Google Drive ha expirado. Por favor vuelve a conectar.');
+          googleDriveAccessToken = null;
+          updateDriveUIState(false);
+          return;
+        }
+        throw new Error(data.error || 'Error al guardar en Drive');
+      }
+
+      showToast(`☁️ ¡Apunte guardado en Google Drive! (Carpeta: Apuntes Jonsu Studio)`);
+      loadDriveFiles();
+      loadDriveActivity();
+    } catch (err) {
+      console.error('Save to Drive error:', err);
+      showToast('Error al guardar en Google Drive: ' + err.message);
+    }
+  }
+
+  async function loadDriveFiles() {
+    if (!googleDriveAccessToken) return;
+    const driveFilesLoading = document.getElementById('driveFilesLoading');
+    const driveFilesEmpty = document.getElementById('driveFilesEmpty');
+    const driveFilesList = document.getElementById('driveFilesList');
+
+    if (driveFilesLoading) driveFilesLoading.classList.remove('hidden');
+    if (driveFilesEmpty) driveFilesEmpty.classList.add('hidden');
+    if (driveFilesList) driveFilesList.innerHTML = '';
+
+    try {
+      const res = await fetch('/api/drive/files', {
+        headers: { 'Authorization': `Bearer ${googleDriveAccessToken}` }
+      });
+      const data = await res.json();
+      if (!res.ok || data.error) throw new Error(data.error || 'Error al listar archivos');
+
+      const files = (data.files || []).filter(f => f.name.endsWith('.jonsu') || f.name.endsWith('.json'));
+
+      if (files.length === 0) {
+        if (driveFilesEmpty) driveFilesEmpty.classList.remove('hidden');
+      } else {
+        if (driveFilesEmpty) driveFilesEmpty.classList.add('hidden');
+        renderDriveFilesList(files);
+      }
+    } catch (err) {
+      console.error('Error listing drive files:', err);
+      if (driveFilesList) {
+        driveFilesList.innerHTML = `<div class="p-3 bg-red-50 text-red-700 text-xs rounded-xl border border-red-200">Error al cargar archivos de Drive: ${escapeHtml(err.message)}</div>`;
+      }
+    } finally {
+      if (driveFilesLoading) driveFilesLoading.classList.add('hidden');
+    }
+  }
+
+  function renderDriveFilesList(files) {
+    const driveFilesList = document.getElementById('driveFilesList');
+    if (!driveFilesList) return;
+
+    driveFilesList.innerHTML = '';
+    files.forEach(file => {
+      const item = document.createElement('div');
+      item.className = 'p-3 bg-surface-container/70 hover:bg-surface-container rounded-2xl border border-outline-variant/60 flex items-center justify-between gap-3 transition-colors';
+      const modDate = file.modifiedTime ? new Date(file.modifiedTime).toLocaleDateString() : '';
+      const sizeKb = file.size ? Math.round(file.size / 1024) + ' KB' : 'Nota';
+
+      item.innerHTML = `
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <span class="material-symbols-outlined text-xl text-emerald-600 shrink-0">description</span>
+          <div class="min-w-0">
+            <h5 class="font-bold text-xs text-on-surface truncate">${escapeHtml(file.name)}</h5>
+            <p class="text-[10px] text-on-surface-variant">${modDate} • ${sizeKb}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button class="btn-open-drive-file px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold shadow-xs transition-colors flex items-center gap-1" data-id="${file.id}" data-name="${escapeHtml(file.name)}">
+            <span class="material-symbols-outlined text-xs">folder_open</span> Abrir
+          </button>
+          <button class="btn-download-drive-file px-2 py-1 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-lg text-xs font-bold transition-colors" data-id="${file.id}" data-name="${escapeHtml(file.name)}" title="Descargar copia local">
+            <span class="material-symbols-outlined text-xs">download</span>
+          </button>
+          <button class="btn-delete-drive-file px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg text-xs font-bold transition-colors" data-id="${file.id}" data-name="${escapeHtml(file.name)}" title="Eliminar de Drive">
+            <span class="material-symbols-outlined text-xs">delete</span>
+          </button>
+        </div>
+      `;
+
+      const openBtn = item.querySelector('.btn-open-drive-file');
+      openBtn.addEventListener('click', () => openDriveFileInCanvas(file.id, file.name));
+
+      const downloadBtn = item.querySelector('.btn-download-drive-file');
+      downloadBtn.addEventListener('click', () => downloadDriveFileLocally(file.id, file.name));
+
+      const deleteBtn = item.querySelector('.btn-delete-drive-file');
+      deleteBtn.addEventListener('click', () => requestDeleteDriveFile(file.id, file.name));
+
+      driveFilesList.appendChild(item);
+    });
+  }
+
+  async function openDriveFileInCanvas(fileId, fileName) {
+    showToast(`Abriendo ${fileName} desde Google Drive...`);
+    try {
+      const res = await fetch(`/api/drive/get/${fileId}`, {
+        headers: { 'Authorization': `Bearer ${googleDriveAccessToken}` }
+      });
+      if (!res.ok) throw new Error('No se pudo descargar el archivo de Drive');
+      const projectData = await res.json();
+      loadSerializedProject(projectData);
+      if (googleDriveModal) googleDriveModal.classList.add('hidden');
+      showToast(`✅ Cuaderno "${fileName}" abierto desde Google Drive`);
+      logActivityToDrive('Lectura de apunte', `Abierto desde Google Drive: ${fileName}`);
+    } catch (err) {
+      console.error('Error opening drive file:', err);
+      showToast('Error al abrir apunte: ' + err.message);
+    }
+  }
+
+  async function downloadDriveFileLocally(fileId, fileName) {
+    try {
+      const res = await fetch(`/api/drive/get/${fileId}`, {
+        headers: { 'Authorization': `Bearer ${googleDriveAccessToken}` }
+      });
+      if (!res.ok) throw new Error('No se pudo obtener el archivo');
+      const text = await res.text();
+      const blob = new Blob([text], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      showToast(`Descargado ${fileName}`);
+    } catch (err) {
+      showToast('Error al descargar: ' + err.message);
+    }
+  }
+
+  function requestDeleteDriveFile(fileId, fileName) {
+    pendingDeleteFileId = fileId;
+    const driveDeleteFileName = document.getElementById('driveDeleteFileName');
+    const driveDeleteConfirmModal = document.getElementById('driveDeleteConfirmModal');
+    if (driveDeleteFileName) driveDeleteFileName.textContent = fileName;
+    if (driveDeleteConfirmModal) driveDeleteConfirmModal.classList.remove('hidden');
+  }
+
+  async function executeDeleteDriveFile() {
+    if (!pendingDeleteFileId || !googleDriveAccessToken) return;
+    const driveDeleteConfirmModal = document.getElementById('driveDeleteConfirmModal');
+    try {
+      showToast('Eliminando de Google Drive...');
+      const res = await fetch(`/api/drive/delete/${pendingDeleteFileId}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${googleDriveAccessToken}` }
+      });
+      const data = await res.json();
+      if (!res.ok || data.error) throw new Error(data.error || 'Error al eliminar');
+
+      if (driveDeleteConfirmModal) driveDeleteConfirmModal.classList.add('hidden');
+      showToast('🗑️ Archivo eliminado de Google Drive con éxito');
+      loadDriveFiles();
+      loadDriveActivity();
+    } catch (err) {
+      console.error('Delete drive file error:', err);
+      showToast('Error al eliminar archivo: ' + err.message);
+    } finally {
+      pendingDeleteFileId = null;
+    }
+  }
+
+  async function loadDriveActivity() {
+    if (!googleDriveAccessToken) return;
+    const driveActivityList = document.getElementById('driveActivityList');
+    if (!driveActivityList) return;
+
+    driveActivityList.innerHTML = `<div class="py-4 text-center text-xs text-on-surface-variant flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-base animate-spin text-amber-600">sync</span><span>Consultando registro en Google Drive...</span></div>`;
+
+    try {
+      const res = await fetch('/api/drive/activity', {
+        headers: { 'Authorization': `Bearer ${googleDriveAccessToken}` }
+      });
+      const data = await res.json();
+      const activities = data.activities || [];
+
+      if (activities.length === 0) {
+        driveActivityList.innerHTML = `
+          <div class="p-4 text-center text-xs text-on-surface-variant bg-surface-container/50 rounded-2xl border border-dashed border-outline-variant">
+            <span class="material-symbols-outlined text-2xl text-amber-600/70 mb-1">history</span>
+            <p class="font-bold text-slate-700">Aún no hay actividad registrada en Drive.</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Las acciones como guardar apuntes o conversiones de escritura con IA se registrarán aquí.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      activities.forEach(act => {
+        const d = new Date(act.timestamp || Date.now());
+        const timeStr = d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const isAI = act.action && act.action.toLowerCase().includes('manuscrita');
+        const isSave = act.action && act.action.toLowerCase().includes('guard');
+        const icon = isAI ? 'psychology' : isSave ? 'cloud_upload' : 'history';
+        const iconColor = isAI ? 'text-amber-600' : isSave ? 'text-emerald-600' : 'text-blue-600';
+
+        html += `
+          <div class="p-2.5 bg-surface-container/70 rounded-xl border border-outline-variant/60 flex items-start gap-2.5 text-xs">
+            <span class="material-symbols-outlined text-base ${iconColor} mt-0.5 shrink-0">${icon}</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-slate-900 truncate">${escapeHtml(act.action)}</span>
+                <span class="text-[10px] text-slate-500 font-mono shrink-0">${timeStr}</span>
+              </div>
+              <p class="text-[11px] text-slate-600 truncate mt-0.5">${escapeHtml(act.detail || act.title || '')}</p>
+            </div>
+          </div>
+        `;
+      });
+      driveActivityList.innerHTML = html;
+    } catch (err) {
+      driveActivityList.innerHTML = `<div class="p-3 bg-red-50 text-red-700 text-xs rounded-xl">Error al leer actividad: ${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  // Drive Modal Tab switching
+  document.querySelectorAll('.drive-modal-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-target');
+      document.querySelectorAll('.drive-modal-tab-btn').forEach(b => {
+        b.classList.remove('active', 'bg-emerald-600', 'text-white', 'shadow-xs');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('active', 'bg-emerald-600', 'text-white', 'shadow-xs');
+      btn.classList.remove('text-on-surface-variant');
+
+      document.querySelectorAll('.drive-modal-tab-pane').forEach(pane => {
+        pane.classList.add('hidden');
+      });
+      const targetPane = document.getElementById(targetId);
+      if (targetPane) targetPane.classList.remove('hidden');
+
+      if (targetId === 'modalTabDriveFiles') loadDriveFiles();
+      if (targetId === 'modalTabDriveActivity') loadDriveActivity();
+    });
+  });
+
+  // Top header button
+  const topDriveBtn = document.getElementById('topDriveBtn');
+  if (topDriveBtn) {
+    topDriveBtn.addEventListener('click', () => {
+      if (!currentDriveUser) {
+        signInWithGoogleDrive();
+      } else {
+        if (googleDriveModal) googleDriveModal.classList.remove('hidden');
+        loadDriveFiles();
+      }
+    });
+  }
+
+  // Sidebar Drive buttons
+  const btnGoogleSignInSidebar = document.getElementById('btnGoogleSignInSidebar');
+  if (btnGoogleSignInSidebar) btnGoogleSignInSidebar.addEventListener('click', signInWithGoogleDrive);
+
+  const btnGoogleSignOutSidebar = document.getElementById('btnGoogleSignOutSidebar');
+  if (btnGoogleSignOutSidebar) btnGoogleSignOutSidebar.addEventListener('click', signOutGoogleDrive);
+
+  const sidebarSaveToDriveBtn = document.getElementById('sidebarSaveToDriveBtn');
+  if (sidebarSaveToDriveBtn) sidebarSaveToDriveBtn.addEventListener('click', () => saveCurrentProjectToDrive(false));
+
+  const modalSaveCurrentToDriveBtn = document.getElementById('modalSaveCurrentToDriveBtn');
+  if (modalSaveCurrentToDriveBtn) modalSaveCurrentToDriveBtn.addEventListener('click', () => saveCurrentProjectToDrive(false));
+
+  const sidebarViewDriveFilesBtn = document.getElementById('sidebarViewDriveFilesBtn');
+  if (sidebarViewDriveFilesBtn) {
+    sidebarViewDriveFilesBtn.addEventListener('click', () => {
+      if (googleDriveModal) googleDriveModal.classList.remove('hidden');
+      const filesTabBtn = document.getElementById('tabBtnDriveFiles');
+      if (filesTabBtn) filesTabBtn.click();
+    });
+  }
+
+  const sidebarViewActivityBtn = document.getElementById('sidebarViewActivityBtn');
+  if (sidebarViewActivityBtn) {
+    sidebarViewActivityBtn.addEventListener('click', () => {
+      if (googleDriveModal) googleDriveModal.classList.remove('hidden');
+      const actTabBtn = document.getElementById('tabBtnDriveActivity');
+      if (actTabBtn) actTabBtn.click();
+    });
+  }
+
+  const btnRefreshDriveFiles = document.getElementById('btnRefreshDriveFiles');
+  if (btnRefreshDriveFiles) btnRefreshDriveFiles.addEventListener('click', loadDriveFiles);
+
+  const btnRefreshDriveActivity = document.getElementById('btnRefreshDriveActivity');
+  if (btnRefreshDriveActivity) btnRefreshDriveActivity.addEventListener('click', loadDriveActivity);
+
+  // Delete modal buttons
+  const btnCancelDeleteDrive = document.getElementById('btnCancelDeleteDrive');
+  if (btnCancelDeleteDrive) {
+    btnCancelDeleteDrive.addEventListener('click', () => {
+      const driveDeleteConfirmModal = document.getElementById('driveDeleteConfirmModal');
+      if (driveDeleteConfirmModal) driveDeleteConfirmModal.classList.add('hidden');
+      pendingDeleteFileId = null;
+    });
+  }
+
+  const btnConfirmDeleteDrive = document.getElementById('btnConfirmDeleteDrive');
+  if (btnConfirmDeleteDrive) btnConfirmDeleteDrive.addEventListener('click', executeDeleteDriveFile);
+
+  // Google Drive & Export Dropdown Project Save / Open Buttons
+  if (driveSaveJonsuBtn) driveSaveJonsuBtn.addEventListener('click', handleSaveJonsuFile);
+  if (exportSaveJonsuBtn) exportSaveJonsuBtn.addEventListener('click', handleSaveJonsuFile);
+  if (sidebarExportDriveBtn) sidebarExportDriveBtn.addEventListener('click', handleSaveJonsuFile);
+
+  if (exportOpenJonsuBtn && driveFileInput) {
+    exportOpenJonsuBtn.addEventListener('click', () => {
+      exportDropdown.classList.add('hidden');
+      driveFileInput.click();
+    });
+  }
+
+  if (sidebarImportDriveBtn && driveFileInput) {
+    sidebarImportDriveBtn.addEventListener('click', () => {
+      driveFileInput.click();
+    });
+  }
+
+  if (driveFileInput) {
+    driveFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) {
+        handleOpenJonsuFileInput(file);
+        driveFileInput.value = '';
+      }
+    });
+  }
+
+  // Modal Drag and Drop zone
+  if (driveDropZone && driveFileInput) {
+    driveDropZone.addEventListener('click', () => driveFileInput.click());
+    driveDropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      driveDropZone.classList.add('border-primary', 'bg-primary/20');
+    });
+    driveDropZone.addEventListener('dragleave', () => {
+      driveDropZone.classList.remove('border-primary', 'bg-primary/20');
+    });
+    driveDropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      driveDropZone.classList.remove('border-primary', 'bg-primary/20');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleOpenJonsuFileInput(file);
+    });
+  }
+
+  // Global Drag & Drop for .jonsu files onto the window
+  window.addEventListener('dragover', (e) => {
+    e.preventDefault();
+  });
+  window.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file && (file.name.endsWith('.jonsu') || file.name.endsWith('.json'))) {
+      handleOpenJonsuFileInput(file);
+    }
+  });
+
+  // Google Drive Modal Toggle
   if (exportDriveDirectBtn) {
     exportDriveDirectBtn.addEventListener('click', () => {
       exportDropdown.classList.add('hidden');
@@ -3549,31 +5037,6 @@ Tebas sufre una peste y el oráculo advierte que cesará al castigar al asesino 
 
   if (closeDriveModalBtn && googleDriveModal) {
     closeDriveModalBtn.addEventListener('click', () => googleDriveModal.classList.add('hidden'));
-  }
-
-  if (driveSaveJonsuBtn) {
-    driveSaveJonsuBtn.addEventListener('click', () => {
-      const state = {
-        title: noteTitleInput.value,
-        orientation: currentOrientation,
-        gridMode: currentGridMode,
-        theme: currentTheme,
-        pattern: currentPattern,
-        autoDesign: currentAutoDesign,
-        layout: currentLayout,
-        fontFamily: currentFontFamily,
-        fontScope: currentFontScope,
-        noteData: currentSavedNoteData
-      };
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${noteTitleInput.value || 'Apunte'}.jonsu`;
-      a.click();
-      if (googleDriveModal) googleDriveModal.classList.add('hidden');
-      showToast('Archivo .jonsu guardado para Google Drive');
-    });
   }
 
   // ══════════════════════════════════════════════════════════════════
@@ -3611,11 +5074,1441 @@ Tebas sufre una peste y el oráculo advierte que cesará al castigar al asesino 
   }
 
   // ══════════════════════════════════════════════════════════════════
+  // 20. GOODNOTES DIGITAL INK & DRAWING ENGINE WITH AI OCR
+  // ══════════════════════════════════════════════════════════════════
+  const pageCanvasMap = new Map();
+  const drawingUndoStackMap = new Map(); // page -> Array<string>
+  const drawingRedoStackMap = new Map(); // page -> Array<string>
+
+  let currentDrawTool = 'pen'; // 'pen' | 'fountain' | 'brush' | 'highlighter' | 'pencil' | 'ai-write' | 'shapes' | 'lasso' | 'eraser'
+  let currentDrawColor = '#1e293b';
+  let currentDrawWidth = 5;
+
+  let isAiTranscribing = false;
+  let handwritingAutoTimer = null;
+  let activeHandwritingBBox = null; // { minX, minY, maxX, maxY, width, height, page, canvas }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function getActiveCanvasPage() {
+    const pages = document.querySelectorAll('.a4-page-sheet');
+    const hovered = document.querySelector('.a4-page-sheet:hover');
+    return hovered || pages[pages.length - 1] || noteCanvas;
+  }
+
+  function pushDrawingHistory(page, canvas) {
+    if (!page || !canvas) return;
+    let undoList = drawingUndoStackMap.get(page);
+    if (!undoList) {
+      undoList = [];
+      drawingUndoStackMap.set(page, undoList);
+    }
+    try {
+      if (undoList.length >= 25) undoList.shift();
+      undoList.push(canvas.toDataURL());
+      drawingRedoStackMap.set(page, []); // clear redo on new stroke
+    } catch {}
+  }
+
+  function undoDrawingStroke() {
+    const page = getActiveCanvasPage();
+    if (!page) return;
+    const canvas = page.querySelector('.page-drawing-canvas');
+    if (!canvas) return;
+    const undoList = drawingUndoStackMap.get(page);
+    if (!undoList || undoList.length === 0) {
+      showToast('No hay más trazos que deshacer');
+      return;
+    }
+    const ctx = canvas.getContext('2d');
+    let redoList = drawingRedoStackMap.get(page);
+    if (!redoList) {
+      redoList = [];
+      drawingRedoStackMap.set(page, redoList);
+    }
+    try {
+      redoList.push(canvas.toDataURL());
+    } catch {}
+
+    const prevState = undoList.pop();
+    const img = new Image();
+    img.onload = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+      showToast('Trazo deshecho');
+    };
+    img.src = prevState;
+  }
+
+  function redoDrawingStroke() {
+    const page = getActiveCanvasPage();
+    if (!page) return;
+    const canvas = page.querySelector('.page-drawing-canvas');
+    if (!canvas) return;
+    const redoList = drawingRedoStackMap.get(page);
+    if (!redoList || redoList.length === 0) {
+      showToast('No hay trazos que rehacer');
+      return;
+    }
+    const ctx = canvas.getContext('2d');
+    let undoList = drawingUndoStackMap.get(page);
+    if (!undoList) {
+      undoList = [];
+      drawingUndoStackMap.set(page, undoList);
+    }
+    try {
+      undoList.push(canvas.toDataURL());
+    } catch {}
+
+    const nextState = redoList.pop();
+    const img = new Image();
+    img.onload = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+      showToast('Trazo rehecho');
+    };
+    img.src = nextState;
+  }
+
+  function setDrawTool(tool) {
+    currentDrawTool = tool;
+
+    // Update body cursor
+    ['tool-eraser', 'tool-lasso', 'tool-ai-write'].forEach(cls => document.body.classList.remove(cls));
+    if (tool === 'eraser') document.body.classList.add('tool-eraser');
+    if (tool === 'lasso') document.body.classList.add('tool-lasso');
+    if (tool === 'ai-write') document.body.classList.add('tool-ai-write');
+
+    // Drawer buttons
+    document.querySelectorAll('.draw-tool-btn').forEach(btn => {
+      const bTool = btn.getAttribute('data-tool');
+      if (bTool === tool) {
+        btn.classList.remove('border-outline-variant', 'bg-surface-container', 'text-on-surface');
+        btn.classList.add('active', 'border-blue-500', 'bg-blue-50', 'text-blue-900', 'shadow-xs');
+      } else {
+        btn.classList.remove('active', 'border-blue-500', 'bg-blue-50', 'text-blue-900', 'shadow-xs');
+        btn.classList.add('border-outline-variant', 'bg-surface-container', 'text-on-surface');
+      }
+    });
+
+    // Top floating inking toolbar buttons
+    document.querySelectorAll('.top-ink-tool').forEach(btn => {
+      const bTool = btn.getAttribute('data-tool');
+      if (bTool === tool) {
+        btn.classList.add('active');
+        btn.classList.remove('bg-surface-container', 'text-on-surface');
+      } else {
+        btn.classList.remove('active');
+        btn.classList.add('bg-surface-container', 'text-on-surface');
+      }
+    });
+
+    // AI Writing Prompt Banner
+    if (aiWritingPromptBanner) {
+      if (tool === 'ai-write') {
+        aiWritingPromptBanner.classList.remove('hidden');
+        if (!isDrawingMode) setDrawingMode(true);
+      } else {
+        aiWritingPromptBanner.classList.add('hidden');
+      }
+    }
+
+    // Synchronize GoodNotes mobile bar tool buttons
+    document.querySelectorAll('.gn-mob-tool-btn').forEach(btn => {
+      const bTool = btn.getAttribute('data-tool');
+      if (bTool === tool) {
+        btn.classList.add('active', 'bg-blue-600', 'text-white');
+        btn.classList.remove('hover:bg-white/10');
+      } else {
+        btn.classList.remove('active', 'bg-blue-600', 'text-white');
+        btn.classList.add('hover:bg-white/10');
+      }
+    });
+
+    const toolNames = {
+      pen: 'Bolígrafo: Trazo uniforme y definido',
+      fountain: 'Pluma Fuente: Sensible a velocidad y caligrafía',
+      brush: 'Pincel Lettering: Curvas artísticas suaves',
+      highlighter: 'Resaltador Pastel: Marcador translúcido',
+      pencil: 'Lápiz Grafito: Textura suave',
+      'ai-write': '✨ Lápiz IA: Escribe a mano y Gemini lo transcribirá a texto',
+      shapes: 'Formas Inteligentes: Dibuja círculos o rectángulos automáticos',
+      lasso: 'Lazo de Selección: Rodea elementos o dibujos',
+      eraser: 'Borrador de Tinta'
+    };
+    showToast(toolNames[tool] || 'Herramienta seleccionada');
+  }
+
+  // Connect tool buttons
+  const toolMappings = [
+    { tool: 'pen', buttons: [toolPenBtn, topToolPenBtn] },
+    { tool: 'fountain', buttons: [toolFountainBtn, topToolFountainBtn] },
+    { tool: 'brush', buttons: [toolBrushBtn, topToolBrushBtn] },
+    { tool: 'highlighter', buttons: [toolHighlighterBtn, topToolHighlighterBtn] },
+    { tool: 'pencil', buttons: [toolPencilBtn, topToolPencilBtn] },
+    { tool: 'ai-write', buttons: [toolAiWriteBtn, topToolAiWriteBtn] },
+    { tool: 'shapes', buttons: [toolShapesBtn, topToolShapesBtn] },
+    { tool: 'lasso', buttons: [toolLassoBtn, topToolLassoBtn] },
+    { tool: 'eraser', buttons: [toolEraserBtn, topToolEraserBtn] }
+  ];
+
+  toolMappings.forEach(({ tool, buttons }) => {
+    buttons.forEach(btn => {
+      if (btn) btn.addEventListener('click', () => setDrawTool(tool));
+    });
+  });
+
+  // Color Swatch Selection (Drawer + Top Inking Bar + Mobile Bar)
+  function setDrawColor(color) {
+    currentDrawColor = color;
+    if (drawCurrentColorLabel) drawCurrentColorLabel.textContent = color;
+    if (drawStrokePreviewDot) drawStrokePreviewDot.style.backgroundColor = color;
+    const gnMobColorCircle = document.getElementById('gnMobColorCircle');
+    if (gnMobColorCircle) gnMobColorCircle.style.backgroundColor = color;
+
+    document.querySelectorAll('.top-draw-color-btn').forEach(btn => {
+      if (btn.getAttribute('data-color') === color) {
+        btn.classList.add('ring-2', 'ring-primary', 'scale-110');
+      } else {
+        btn.classList.remove('ring-2', 'ring-primary', 'scale-110');
+      }
+    });
+
+    if (drawerInkColorList) {
+      drawerInkColorList.querySelectorAll('.draw-color-swatch').forEach(swatch => {
+        if (swatch.getAttribute('data-color') === color) {
+          swatch.classList.add('ring-2', 'ring-primary/40', 'scale-110');
+        } else {
+          swatch.classList.remove('ring-2', 'ring-primary/40', 'scale-110');
+        }
+      });
+    }
+
+    if (currentDrawTool === 'eraser') {
+      setDrawTool('pen');
+    }
+  }
+
+  document.querySelectorAll('.top-draw-color-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const c = btn.getAttribute('data-color');
+      if (c) setDrawColor(c);
+    });
+  });
+
+  if (drawerInkColorList) {
+    drawerInkColorList.querySelectorAll('.draw-color-swatch').forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        const c = swatch.getAttribute('data-color');
+        if (c) setDrawColor(c);
+      });
+    });
+  }
+
+  // Stroke Presets and Sliders
+  function setStrokeWidth(w) {
+    currentDrawWidth = Math.max(1, Math.min(40, parseInt(w, 10) || 5));
+    if (drawStrokeSlider) drawStrokeSlider.value = currentDrawWidth;
+    if (topDrawStrokeSlider) topDrawStrokeSlider.value = currentDrawWidth;
+    if (drawStrokeValue) drawStrokeValue.textContent = `${currentDrawWidth}px`;
+
+    if (drawStrokePreviewDot) {
+      const dotSize = Math.min(24, Math.max(3, currentDrawWidth));
+      drawStrokePreviewDot.style.width = `${dotSize}px`;
+      drawStrokePreviewDot.style.height = `${dotSize}px`;
+    }
+
+    document.querySelectorAll('.top-stroke-preset, .drawer-stroke-preset').forEach(btn => {
+      const s = parseInt(btn.getAttribute('data-size'), 10);
+      if (s === currentDrawWidth) {
+        btn.classList.add('active');
+        if (btn.classList.contains('drawer-stroke-preset')) {
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('bg-surface-container', 'text-on-surface');
+        }
+      } else {
+        btn.classList.remove('active');
+        if (btn.classList.contains('drawer-stroke-preset')) {
+          btn.classList.remove('bg-primary', 'text-on-primary');
+          btn.classList.add('bg-surface-container', 'text-on-surface');
+        }
+      }
+    });
+  }
+
+  document.querySelectorAll('.top-stroke-preset, .drawer-stroke-preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const s = btn.getAttribute('data-size');
+      if (s) setStrokeWidth(s);
+    });
+  });
+
+  if (drawStrokeSlider) {
+    drawStrokeSlider.addEventListener('input', (e) => setStrokeWidth(e.target.value));
+  }
+  if (topDrawStrokeSlider) {
+    topDrawStrokeSlider.addEventListener('input', (e) => setStrokeWidth(e.target.value));
+  }
+
+  // Undo / Redo buttons
+  if (btnUndoStroke) btnUndoStroke.addEventListener('click', undoDrawingStroke);
+  if (btnRedoStroke) btnRedoStroke.addEventListener('click', redoDrawingStroke);
+
+  // Clear & Close buttons
+  function clearActivePageDrawing() {
+    const activeSheet = getActiveCanvasPage();
+    if (activeSheet) {
+      const canvas = activeSheet.querySelector('.page-drawing-canvas');
+      if (canvas) {
+        pushDrawingHistory(activeSheet, canvas);
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        activeSheet.removeAttribute('data-has-drawing');
+        showToast('Dibujos de esta página limpiados');
+        recordHistoryState();
+      }
+    }
+  }
+
+  if (clearDrawingCanvasBtn) clearDrawingCanvasBtn.addEventListener('click', clearActivePageDrawing);
+  if (topClearDrawingBtn) topClearDrawingBtn.addEventListener('click', clearActivePageDrawing);
+
+  function setDrawingMode(active) {
+    isDrawingMode = active;
+    if (active) {
+      document.body.classList.add('drawing-mode-active');
+      if (drawingToolbar) drawingToolbar.classList.remove('hidden');
+      if (drawStatusBadge) {
+        drawStatusBadge.textContent = 'Activo';
+        drawStatusBadge.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[9px] border border-emerald-300';
+      }
+      if (drawerToggleDrawText) drawerToggleDrawText.textContent = 'Salir de Modo Lápiz';
+      if (drawerToggleDrawBtn) {
+        drawerToggleDrawBtn.className = 'w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-98';
+      }
+
+      // Update 4-mode switcher
+      document.querySelectorAll('.action-mode-btn').forEach(b => {
+        b.classList.remove('active', 'bg-blue-600', 'text-white');
+        b.classList.add('text-on-surface-variant');
+      });
+      if (modeBtnDraw) {
+        modeBtnDraw.classList.add('active', 'bg-blue-600', 'text-white');
+        modeBtnDraw.classList.remove('text-on-surface-variant');
+      }
+
+      // Refresh all page canvas sizes
+      document.querySelectorAll('.a4-page-sheet').forEach(p => {
+        setupPageDrawingCanvas(p);
+      });
+
+      if (currentDrawTool === 'ai-write' && aiWritingPromptBanner) {
+        aiWritingPromptBanner.classList.remove('hidden');
+      }
+
+      showToast('✏️ Modo Tinta GoodNotes activado: selecciona lápiz y dibuja');
+    } else {
+      document.body.classList.remove('drawing-mode-active');
+      if (drawingToolbar) drawingToolbar.classList.add('hidden');
+      if (aiWritingPromptBanner) aiWritingPromptBanner.classList.add('hidden');
+      if (drawStatusBadge) {
+        drawStatusBadge.textContent = 'Inactivo';
+        drawStatusBadge.className = 'px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 font-bold text-[9px]';
+      }
+      if (drawerToggleDrawText) drawerToggleDrawText.textContent = 'Activar Modo Lápiz / Tinta';
+      if (drawerToggleDrawBtn) {
+        drawerToggleDrawBtn.className = 'w-full py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-98';
+      }
+
+      if (currentActionMode === 'draw') {
+        currentActionMode = 'edit';
+        document.querySelectorAll('.action-mode-btn').forEach(b => {
+          b.classList.remove('active', 'bg-blue-600', 'text-white');
+          b.classList.add('text-on-surface-variant');
+        });
+        if (modeBtnEdit) {
+          modeBtnEdit.classList.add('active', 'bg-blue-600', 'text-white');
+          modeBtnEdit.classList.remove('text-on-surface-variant');
+        }
+        if (propSetEdit) propSetEdit.classList.remove('hidden');
+      }
+    }
+
+    // Synchronize GoodNotes mobile bar
+    const gnMobDrawToggleBtn = document.getElementById('gnMobDrawToggleBtn');
+    const gnMobDrawIcon = document.getElementById('gnMobDrawIcon');
+    const gnMobDrawLabel = document.getElementById('gnMobDrawLabel');
+    if (gnMobDrawToggleBtn) {
+      if (active) {
+        gnMobDrawToggleBtn.classList.add('bg-amber-500/20', 'text-amber-300', 'ring-1', 'ring-amber-400');
+        gnMobDrawToggleBtn.classList.remove('bg-white/10', 'text-white');
+        if (gnMobDrawIcon) gnMobDrawIcon.className = 'material-symbols-outlined text-xl text-amber-400';
+        if (gnMobDrawLabel) {
+          gnMobDrawLabel.textContent = 'Activo';
+          gnMobDrawLabel.className = 'text-[8px] font-bold text-amber-300 -mt-0.5';
+        }
+      } else {
+        gnMobDrawToggleBtn.classList.remove('bg-amber-500/20', 'text-amber-300', 'ring-1', 'ring-amber-400');
+        gnMobDrawToggleBtn.classList.add('bg-white/10', 'text-white');
+        if (gnMobDrawIcon) gnMobDrawIcon.className = 'material-symbols-outlined text-xl text-slate-300';
+        if (gnMobDrawLabel) {
+          gnMobDrawLabel.textContent = 'Lápiz';
+          gnMobDrawLabel.className = 'text-[8px] font-bold text-slate-300 -mt-0.5';
+        }
+      }
+    }
+  }
+
+  if (drawerToggleDrawBtn) {
+    drawerToggleDrawBtn.addEventListener('click', () => {
+      setDrawingMode(!isDrawingMode);
+    });
+  }
+
+  if (closeDrawingModeBtn) closeDrawingModeBtn.addEventListener('click', () => setDrawingMode(false));
+  if (topCloseDrawingBtn) topCloseDrawingBtn.addEventListener('click', () => setDrawingMode(false));
+
+  // Quick keyboard toggle 'P' for Pen / Draw
+  document.addEventListener('keydown', (e) => {
+    const isEditing = e.target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName);
+    if (!isEditing && (e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      setDrawingMode(!isDrawingMode);
+    }
+  });
+
+  // ══════════════════════════════════════════════════════════════════
+  // HANDWRITING-TO-TEXT OCR FUNCTION (GEMINI INTEGRATION)
+  // ══════════════════════════════════════════════════════════════════
+  async function transcribeCanvasHandwriting(targetPage = null, targetCanvas = null, bbox = null) {
+    if (isAiTranscribing) return;
+    const page = targetPage || getActiveCanvasPage();
+    if (!page) {
+      showToast('Selecciona una página primero');
+      return;
+    }
+    const canvas = targetCanvas || page.querySelector('.page-drawing-canvas');
+    if (!canvas) {
+      showToast('No se encontró el lienzo de dibujo');
+      return;
+    }
+
+    const dpr = window.devicePixelRatio || 1;
+    const targetW = canvas.width;
+    const targetH = canvas.height;
+
+    let ocrCanvas = document.createElement('canvas');
+    let ocrCtx = ocrCanvas.getContext('2d');
+    let isRealtimeStroke = false;
+
+    if (bbox && bbox.width > 12 && bbox.height > 10) {
+      isRealtimeStroke = true;
+      const pad = 24 * dpr;
+      const cropX = Math.max(0, (bbox.minX * dpr) - pad);
+      const cropY = Math.max(0, (bbox.minY * dpr) - pad);
+      const cropW = Math.min(targetW - cropX, (bbox.width * dpr) + (pad * 2));
+      const cropH = Math.min(targetH - cropY, (bbox.height * dpr) + (pad * 2));
+
+      ocrCanvas.width = Math.max(10, cropW);
+      ocrCanvas.height = Math.max(10, cropH);
+      ocrCtx.fillStyle = '#ffffff';
+      ocrCtx.fillRect(0, 0, ocrCanvas.width, ocrCanvas.height);
+      ocrCtx.drawImage(canvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+    } else {
+      ocrCanvas.width = targetW;
+      ocrCanvas.height = targetH;
+      ocrCtx.fillStyle = '#ffffff';
+      ocrCtx.fillRect(0, 0, targetW, targetH);
+      ocrCtx.drawImage(canvas, 0, 0);
+    }
+
+    // Check if canvas contains any ink
+    try {
+      const imgData = ocrCtx.getImageData(0, 0, ocrCanvas.width, ocrCanvas.height);
+      let hasInk = false;
+      for (let i = 0; i < imgData.data.length; i += 16) {
+        if (imgData.data[i] < 240 || imgData.data[i+1] < 240 || imgData.data[i+2] < 240) {
+          hasInk = true;
+          break;
+        }
+      }
+
+      if (!hasInk) {
+        if (!isRealtimeStroke) showToast('No se detectaron trazos manuscritos para transcribir');
+        return;
+      }
+    } catch {}
+
+    const base64Data = ocrCanvas.toDataURL('image/png');
+
+    // UI Loading state & Floating Real-Time badge
+    isAiTranscribing = true;
+    let liveBadge = null;
+    if (isRealtimeStroke && bbox) {
+      liveBadge = document.createElement('div');
+      liveBadge.className = 'live-ai-converting-badge absolute z-40 px-2.5 py-1 rounded-full bg-slate-950/90 text-amber-300 text-[10px] font-bold shadow-xl flex items-center gap-1.5 border border-amber-400/50 pointer-events-none animate-pulse';
+      liveBadge.style.left = `${Math.max(8, bbox.minX)}px`;
+      liveBadge.style.top = `${Math.max(4, bbox.minY - 28)}px`;
+      liveBadge.innerHTML = `<span class="material-symbols-outlined text-xs text-amber-400 animate-spin">sync</span><span>IA: Convirtiendo...</span>`;
+      page.appendChild(liveBadge);
+    }
+
+    if (aiWritingSpinner) aiWritingSpinner.classList.remove('hidden');
+    if (aiWritingIcon) aiWritingIcon.classList.add('hidden');
+    if (aiWritingBannerText) aiWritingBannerText.textContent = '✨ Convirtiendo con Gemini IA en tiempo real...';
+    if (aiWritingTranscribeNowBtn) aiWritingTranscribeNowBtn.textContent = 'Transcribiendo...';
+
+    try {
+      let recognizedText = '';
+
+      // Try quick stroke OCR first for ultra-fast recognition
+      try {
+        const qRes = await fetch('/api/gemini/quick-stroke-ocr', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: base64Data, tool: currentDrawTool })
+        });
+        const qResult = await qRes.json();
+        if (qRes.ok && qResult.text) {
+          recognizedText = qResult.text.trim();
+        }
+      } catch (qe) {
+        console.warn('Quick stroke endpoint fallback:', qe);
+      }
+
+      // Fallback to handwriting-ocr if quick endpoint didn't return text
+      if (!recognizedText) {
+        const res = await fetch('/api/gemini/handwriting-ocr', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: base64Data })
+        });
+        const result = await res.json();
+        if (res.ok && result.text) {
+          recognizedText = result.text.trim();
+        }
+      }
+
+      if (!recognizedText) {
+        if (!isRealtimeStroke) showToast('Gemini no detectó texto legible. Intenta escribir más claro.');
+        return;
+      }
+
+      // Read currently selected handwriting font from top selector
+      const topDrawAiFontSelect = document.getElementById('topDrawAiFontSelect');
+      const chosenFont = (topDrawAiFontSelect && topDrawAiFontSelect.value) || "'Patrick Hand', cursive";
+
+      if (isRealtimeStroke && bbox) {
+        // 1. Push drawing state before clearing stroke
+        pushDrawingHistory(page, canvas);
+
+        // 2. Erase ink strokes from this exact bounding box
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.clearRect(bbox.minX - 8, bbox.minY - 8, bbox.width + 16, bbox.height + 16);
+        ctx.restore();
+
+        // 3. Calculate font size based on bounding box height
+        const calcFontSize = Math.max(18, Math.min(54, Math.round(bbox.height * 0.88)));
+
+        // 4. Create in-place digital text block at the stroke position
+        const subarea = page.querySelector('.canvas-elements-subarea') || page;
+        const newEl = document.createElement('div');
+        newEl.id = `live_hw_${Date.now()}`;
+        newEl.className = 'canvas-block absolute z-25 group select-text cursor-default transition-all';
+        newEl.style.left = `${Math.max(6, bbox.minX - 4)}px`;
+        newEl.style.top = `${Math.max(6, bbox.minY - 4)}px`;
+
+        // Styling according to active tool (pencil, highlighter, pen, brush)
+        let styleAttr = `font-family: ${chosenFont}; font-size: ${calcFontSize}px; line-height: 1.15;`;
+        let innerContentClass = 'px-1.5 py-0.5 rounded-md';
+
+        if (currentDrawTool === 'pencil') {
+          styleAttr += ` color: #334155; font-weight: 500; text-shadow: 0 0 1px rgba(0,0,0,0.12);`;
+          innerContentClass += ' hover:bg-slate-100/60';
+        } else if (currentDrawTool === 'highlighter') {
+          const bgCol = (currentDrawColor && currentDrawColor !== '#000000') ? currentDrawColor : '#fde047';
+          styleAttr += ` background-color: ${bgCol}55; color: #0f172a; font-weight: 600; border-radius: 6px; padding: 2px 8px;`;
+          innerContentClass = 'shadow-xs';
+        } else if (currentDrawTool === 'brush') {
+          styleAttr += ` color: ${currentDrawColor || '#1e293b'}; font-weight: 700; letter-spacing: 0.03em;`;
+        } else {
+          styleAttr += ` color: ${currentDrawColor || '#0f172a'}; font-weight: 600;`;
+        }
+
+        newEl.innerHTML = `
+          <div class="relative inline-flex items-center">
+            <span class="live-converted-text outline-none select-text cursor-text inline-block ${innerContentClass}" contenteditable="true" style="${styleAttr}">
+              ${escapeHtml(recognizedText)}
+            </span>
+            <!-- Floating interactive typography toolbar on hover/selection -->
+            <div class="live-font-controls absolute -top-8 left-0 hidden group-hover:flex items-center gap-1.5 bg-slate-900/95 backdrop-blur-md px-2.5 py-1 rounded-xl shadow-xl border border-slate-700 text-white text-[11px] z-30 font-sans pointer-events-auto">
+              <select class="live-item-font-picker bg-slate-800 text-amber-300 font-bold text-[10px] rounded px-1.5 py-0.5 outline-none cursor-pointer border border-slate-600" title="Cambiar fuente de esta palabra">
+                <option value="'Patrick Hand', cursive" ${chosenFont.includes('Patrick') ? 'selected' : ''}>Patrick Hand</option>
+                <option value="'Caveat', cursive" ${chosenFont.includes('Caveat') ? 'selected' : ''}>Caveat</option>
+                <option value="'Kalam', cursive" ${chosenFont.includes('Kalam') ? 'selected' : ''}>Kalam</option>
+                <option value="'Architects Daughter', cursive" ${chosenFont.includes('Architects') ? 'selected' : ''}>Architects</option>
+                <option value="'Permanent Marker', cursive" ${chosenFont.includes('Marker') ? 'selected' : ''}>Marker</option>
+                <option value="'Gaegu', cursive" ${chosenFont.includes('Gaegu') ? 'selected' : ''}>Gaegu</option>
+                <option value="'Indie Flower', cursive" ${chosenFont.includes('Indie') ? 'selected' : ''}>Indie Flower</option>
+                <option value="'Playfair Display', serif" ${chosenFont.includes('Playfair') ? 'selected' : ''}>Playfair Serif</option>
+              </select>
+              <div class="h-3 w-px bg-slate-700"></div>
+              <button class="live-font-size-dec w-4 h-4 flex items-center justify-center font-bold text-slate-300 hover:text-white hover:bg-slate-800 rounded" title="Reducir tamaño">A-</button>
+              <button class="live-font-size-inc w-4 h-4 flex items-center justify-center font-bold text-slate-300 hover:text-white hover:bg-slate-800 rounded" title="Aumentar tamaño">A+</button>
+              <div class="h-3 w-px bg-slate-700"></div>
+              <button class="live-style-toggle px-1.5 py-0.5 text-[9px] font-bold rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-600" title="Alternar estilo Lápiz / Marcador">Estilo</button>
+              <button class="live-delete-word w-4 h-4 flex items-center justify-center text-rose-400 hover:bg-rose-950/60 rounded" title="Eliminar">✕</button>
+            </div>
+          </div>
+        `;
+
+        subarea.appendChild(newEl);
+
+        // Wire live typography controls
+        const textSpan = newEl.querySelector('.live-converted-text');
+        const fontPicker = newEl.querySelector('.live-item-font-picker');
+        const sizeDec = newEl.querySelector('.live-font-size-dec');
+        const sizeInc = newEl.querySelector('.live-font-size-inc');
+        const styleToggleBtn = newEl.querySelector('.live-style-toggle');
+        const delBtn = newEl.querySelector('.live-delete-word');
+
+        if (fontPicker && textSpan) {
+          fontPicker.addEventListener('change', (e) => {
+            textSpan.style.fontFamily = e.target.value;
+            recordHistoryState();
+            saveToLocalStorage();
+          });
+        }
+        if (sizeDec && textSpan) {
+          sizeDec.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const curSize = parseFloat(window.getComputedStyle(textSpan).fontSize) || calcFontSize;
+            textSpan.style.fontSize = `${Math.max(12, curSize - 2)}px`;
+            recordHistoryState();
+            saveToLocalStorage();
+          });
+        }
+        if (sizeInc && textSpan) {
+          sizeInc.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const curSize = parseFloat(window.getComputedStyle(textSpan).fontSize) || calcFontSize;
+            textSpan.style.fontSize = `${Math.min(72, curSize + 2)}px`;
+            recordHistoryState();
+            saveToLocalStorage();
+          });
+        }
+        if (styleToggleBtn && textSpan) {
+          styleToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const hasHighlight = textSpan.style.backgroundColor && textSpan.style.backgroundColor !== 'transparent' && textSpan.style.backgroundColor !== 'rgba(0, 0, 0, 0)';
+            if (hasHighlight) {
+              textSpan.style.backgroundColor = 'transparent';
+              textSpan.style.color = '#334155';
+              textSpan.style.padding = '2px 4px';
+              textSpan.style.borderRadius = '4px';
+            } else {
+              const bgCol = (currentDrawColor && currentDrawColor !== '#000000') ? currentDrawColor : '#fde047';
+              textSpan.style.backgroundColor = `${bgCol}55`;
+              textSpan.style.color = '#0f172a';
+              textSpan.style.padding = '2px 8px';
+              textSpan.style.borderRadius = '6px';
+            }
+            recordHistoryState();
+            saveToLocalStorage();
+          });
+        }
+        if (delBtn) {
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            newEl.remove();
+            recordHistoryState();
+            saveToLocalStorage();
+            showToast('Palabra eliminada');
+          });
+        }
+
+        attachBlockEvents(newEl);
+        selectElement(newEl);
+        recordHistoryState();
+        saveToLocalStorage();
+
+        showToast(`✨ IA: Trazo transformado a texto ("${recognizedText}")`);
+        logActivityToDrive('Conversión manuscrita IA', `Escritura convertida: "${recognizedText}" con fuente ${chosenFont} (${currentDrawTool})`);
+      } else {
+        // Full-page / selected region manual transcription block
+        const subarea = page.querySelector('.canvas-elements-subarea') || getCurrentPageSubarea();
+        if (subarea) {
+          const newEl = document.createElement('div');
+          newEl.className = 'canvas-block p-3.5 bg-surface-bright/95 border-2 border-amber-400/70 rounded-2xl shadow-sm text-on-surface my-2 select-text';
+          newEl.innerHTML = `
+            <div class="flex items-center justify-between text-[11px] font-bold text-amber-900 mb-1.5 font-sans border-b border-amber-200/60 pb-1">
+              <span class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm text-amber-600">psychology</span>
+                <span>TRANSCRIPCIÓN IA (MANUSCRITA)</span>
+              </span>
+              <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[9px] font-bold">Editable</span>
+            </div>
+            <p class="text-base sm:text-lg leading-snug outline-none text-slate-800" contenteditable="true" style="font-family: ${chosenFont};">
+              ${escapeHtml(recognizedText)}
+            </p>
+          `;
+
+          subarea.appendChild(newEl);
+          attachBlockEvents(newEl);
+          selectElement(newEl);
+          recordHistoryState();
+          saveToLocalStorage();
+        }
+
+        showToast(`✨ Transcrito con éxito: "${recognizedText.slice(0, 35)}..."`);
+        logActivityToDrive('Transcripción IA de página', `Texto transcrito: "${recognizedText.slice(0, 50)}..."`);
+      }
+
+      activeHandwritingBBox = null;
+    } catch (err) {
+      console.error('Error handwriting transcription:', err);
+      showToast('Error al transcribir: ' + (err.message || 'servidor no disponible'));
+    } finally {
+      if (liveBadge && liveBadge.parentNode) {
+        liveBadge.remove();
+      }
+      isAiTranscribing = false;
+      if (aiWritingSpinner) aiWritingSpinner.classList.add('hidden');
+      if (aiWritingIcon) aiWritingIcon.classList.remove('hidden');
+      if (aiWritingBannerText) aiWritingBannerText.textContent = '✍️ Modo Escritura IA activo: escribe a mano en la hoja';
+      if (aiWritingTranscribeNowBtn) aiWritingTranscribeNowBtn.textContent = 'Transcribir Ahora ✨';
+    }
+  }
+
+  // Trigger buttons for transcription
+  if (btnTranscribeHandwriting) btnTranscribeHandwriting.addEventListener('click', () => transcribeCanvasHandwriting());
+  if (drawerTranscribeAiBtn) drawerTranscribeAiBtn.addEventListener('click', () => transcribeCanvasHandwriting());
+  if (aiWritingTranscribeNowBtn) aiWritingTranscribeNowBtn.addEventListener('click', () => transcribeCanvasHandwriting());
+
+  // ══════════════════════════════════════════════════════════════════
+  // CORE CANVAS DRAWING SETUP (SPEED, PRESSURE, SHAPES, LASSO)
+  // ══════════════════════════════════════════════════════════════════
+  function setupPageDrawingCanvas(page) {
+    const canvas = page.querySelector('.page-drawing-canvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+
+    const targetWidth = page.clientWidth || (currentOrientation === 'horizontal' ? 1123 : 794);
+    const targetHeight = page.clientHeight || (currentOrientation === 'horizontal' ? 794 : 1123);
+
+    // Save existing drawing data if resizing
+    let existingData = null;
+    if (canvas.width > 0 && canvas.height > 0) {
+      try {
+        existingData = canvas.toDataURL();
+      } catch {}
+    }
+
+    if (canvas.width !== targetWidth * dpr || canvas.height !== targetHeight * dpr) {
+      canvas.width = targetWidth * dpr;
+      canvas.height = targetHeight * dpr;
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      canvas.style.touchAction = 'none';
+      ctx.scale(dpr, dpr);
+
+      if (existingData) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+        };
+        img.src = existingData;
+      }
+    }
+
+    if (pageCanvasMap.has(page)) return; // Events already bound
+    pageCanvasMap.set(page, { canvas, ctx });
+
+    let isPointerDown = false;
+    let points = [];
+    let strokeStartTime = 0;
+
+    function getCoords(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.clientX ?? (e.touches && e.touches[0].clientX);
+      const clientY = e.clientY ?? (e.touches && e.touches[0].clientY);
+      const currentW = canvas.width / dpr;
+      const currentH = canvas.height / dpr;
+      const x = ((clientX - rect.left) / rect.width) * currentW;
+      const y = ((clientY - rect.top) / rect.height) * currentH;
+      return { x, y, time: Date.now() };
+    }
+
+    const onPointerDown = (e) => {
+      if (!isDrawingMode) return;
+      isPointerDown = true;
+      strokeStartTime = Date.now();
+      try {
+        canvas.setPointerCapture(e.pointerId);
+      } catch {}
+
+      pushDrawingHistory(page, canvas);
+
+      const pt = getCoords(e);
+      points = [pt];
+
+      ctx.beginPath();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const penPressure = (e.pointerType === 'pen' && e.pressure > 0) ? e.pressure : 0.5;
+
+      if (currentDrawTool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = currentDrawWidth * 4;
+        ctx.globalAlpha = 1.0;
+      } else if (currentDrawTool === 'highlighter') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = currentDrawColor;
+        ctx.lineWidth = Math.max(16, currentDrawWidth * 3.2);
+        ctx.globalAlpha = 0.38;
+      } else if (currentDrawTool === 'brush') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = currentDrawColor;
+        ctx.lineWidth = Math.max(8, currentDrawWidth * 2.2);
+        ctx.globalAlpha = 0.85;
+      } else if (currentDrawTool === 'pencil') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = currentDrawColor;
+        ctx.lineWidth = Math.max(1.5, currentDrawWidth * 0.8);
+        ctx.globalAlpha = 0.55;
+      } else if (currentDrawTool === 'fountain') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = currentDrawColor;
+        ctx.lineWidth = currentDrawWidth * (0.8 + penPressure * 0.8);
+        ctx.globalAlpha = 1.0;
+      } else if (currentDrawTool === 'lasso') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        ctx.globalAlpha = 0.8;
+      } else {
+        // 'pen' or 'ai-write' or 'shapes'
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = currentDrawColor;
+        ctx.lineWidth = currentDrawWidth * (0.6 + penPressure * 0.8);
+        ctx.globalAlpha = 1.0;
+      }
+
+      ctx.moveTo(pt.x, pt.y);
+      ctx.lineTo(pt.x + 0.5, pt.y + 0.5);
+      ctx.stroke();
+
+      page.setAttribute('data-has-drawing', 'true');
+
+      // Track bounding box for AI handwriting mode
+      if (currentDrawTool === 'ai-write') {
+        clearTimeout(handwritingAutoTimer);
+        if (!activeHandwritingBBox || activeHandwritingBBox.page !== page) {
+          activeHandwritingBBox = {
+            minX: pt.x,
+            minY: pt.y,
+            maxX: pt.x,
+            maxY: pt.y,
+            width: 1,
+            height: 1,
+            page,
+            canvas
+          };
+        } else {
+          activeHandwritingBBox.minX = Math.min(activeHandwritingBBox.minX, pt.x);
+          activeHandwritingBBox.minY = Math.min(activeHandwritingBBox.minY, pt.y);
+          activeHandwritingBBox.maxX = Math.max(activeHandwritingBBox.maxX, pt.x);
+          activeHandwritingBBox.maxY = Math.max(activeHandwritingBBox.maxY, pt.y);
+          activeHandwritingBBox.width = activeHandwritingBBox.maxX - activeHandwritingBBox.minX;
+          activeHandwritingBBox.height = activeHandwritingBBox.maxY - activeHandwritingBBox.minY;
+        }
+      }
+    };
+
+    const onPointerMove = (e) => {
+      if (!isDrawingMode || !isPointerDown) return;
+      e.preventDefault();
+      const pt = getCoords(e);
+      points.push(pt);
+
+      if (currentDrawTool === 'ai-write' && activeHandwritingBBox) {
+        activeHandwritingBBox.minX = Math.min(activeHandwritingBBox.minX, pt.x);
+        activeHandwritingBBox.minY = Math.min(activeHandwritingBBox.minY, pt.y);
+        activeHandwritingBBox.maxX = Math.max(activeHandwritingBBox.maxX, pt.x);
+        activeHandwritingBBox.maxY = Math.max(activeHandwritingBBox.maxY, pt.y);
+        activeHandwritingBBox.width = activeHandwritingBBox.maxX - activeHandwritingBBox.minX;
+        activeHandwritingBBox.height = activeHandwritingBBox.maxY - activeHandwritingBBox.minY;
+      }
+
+      if (points.length >= 3) {
+        const p1 = points[points.length - 2];
+        const p2 = points[points.length - 1];
+        const xc = (p1.x + p2.x) / 2;
+        const yc = (p1.y + p2.y) / 2;
+
+        const dt = (p2.time - p1.time) || 16;
+        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        const speed = dist / dt;
+        const penPressure = (e.pointerType === 'pen' && e.pressure > 0) ? e.pressure : 0.5;
+
+        ctx.beginPath();
+        if (currentDrawTool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
+          ctx.lineWidth = currentDrawWidth * 4;
+          ctx.globalAlpha = 1.0;
+        } else if (currentDrawTool === 'highlighter') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = currentDrawColor;
+          ctx.lineWidth = Math.max(16, currentDrawWidth * 3.2);
+          ctx.globalAlpha = 0.38;
+        } else if (currentDrawTool === 'brush') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = currentDrawColor;
+          ctx.lineWidth = Math.max(8, currentDrawWidth * 2.2);
+          ctx.globalAlpha = 0.85;
+        } else if (currentDrawTool === 'pencil') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = currentDrawColor;
+          ctx.lineWidth = Math.max(1.5, currentDrawWidth * 0.8);
+          ctx.globalAlpha = 0.55;
+        } else if (currentDrawTool === 'fountain') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = currentDrawColor;
+          // Speed and pressure calligraphic nib taper
+          const speedFactor = Math.max(0.5, Math.min(1.8, 1.4 - speed * 0.15));
+          ctx.lineWidth = currentDrawWidth * speedFactor * (0.6 + penPressure * 0.8);
+          ctx.globalAlpha = 1.0;
+        } else if (currentDrawTool === 'lasso') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = '#2563eb';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 4]);
+          ctx.globalAlpha = 0.8;
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = currentDrawColor;
+          ctx.lineWidth = currentDrawWidth * (0.6 + penPressure * 0.8);
+          ctx.globalAlpha = 1.0;
+        }
+
+        ctx.moveTo(points[points.length - 3].x, points[points.length - 3].y);
+        ctx.quadraticCurveTo(points[points.length - 2].x, points[points.length - 2].y, xc, yc);
+        ctx.stroke();
+      }
+    };
+
+    const onPointerUp = (e) => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      try {
+        if (canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      } catch {}
+
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1.0;
+      ctx.globalCompositeOperation = 'source-over';
+
+      // Smart Shapes Recognition
+      if (currentDrawTool === 'shapes' && points.length > 8) {
+        recognizeAndDrawSmartShape(ctx, points, currentDrawColor, currentDrawWidth);
+      }
+
+      // Lasso Element Selection
+      if (currentDrawTool === 'lasso' && points.length > 5) {
+        handleLassoSelection(page, points);
+        // Clear the dashed lasso loop after 400ms
+        setTimeout(() => {
+          undoDrawingStroke();
+        }, 300);
+      }
+
+      // Handwriting-to-Text Automatic Transcription Trigger (Real-Time AI)
+      if (currentDrawTool === 'ai-write' && activeHandwritingBBox) {
+        clearTimeout(handwritingAutoTimer);
+        handwritingAutoTimer = setTimeout(() => {
+          if (activeHandwritingBBox && (activeHandwritingBBox.width > 12 || activeHandwritingBBox.height > 10)) {
+            transcribeCanvasHandwriting(page, canvas, { ...activeHandwritingBBox });
+          }
+        }, 750);
+      }
+
+      points = [];
+      recordHistoryState();
+    };
+
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerUp);
+  }
+
+  // Intelligent Shapes recognition helper
+  function recognizeAndDrawSmartShape(ctx, pts, color, width) {
+    if (pts.length < 5) return;
+    const start = pts[0];
+    const end = pts[pts.length - 1];
+    const distStartEnd = Math.hypot(end.x - start.x, end.y - start.y);
+
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    pts.forEach(p => {
+      minX = Math.min(minX, p.x);
+      minY = Math.min(minY, p.y);
+      maxX = Math.max(maxX, p.x);
+      maxY = Math.max(maxY, p.y);
+    });
+    const boxW = maxX - minX;
+    const boxH = maxY - minY;
+    const isClosed = distStartEnd < 45 || distStartEnd < Math.max(boxW, boxH) * 0.25;
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (isClosed) {
+      const aspect = boxW / (boxH || 1);
+      // If aspect is roughly 1:1, draw circle/ellipse
+      if (aspect > 0.65 && aspect < 1.45) {
+        ctx.beginPath();
+        const centerX = minX + boxW / 2;
+        const centerY = minY + boxH / 2;
+        ctx.ellipse(centerX, centerY, boxW / 2, boxH / 2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        showToast('Forma reconocida: Círculo');
+      } else {
+        // Draw clean rectangle
+        ctx.beginPath();
+        ctx.roundRect(minX, minY, boxW, boxH, 8);
+        ctx.stroke();
+        showToast('Forma reconocida: Rectángulo');
+      }
+    } else {
+      // Straight line or Arrow
+      ctx.beginPath();
+      ctx.moveTo(start.x, start.y);
+      ctx.lineTo(end.x, end.y);
+      ctx.stroke();
+      showToast('Forma reconocida: Línea Recta');
+    }
+    ctx.restore();
+  }
+
+  // Lasso selection helper
+  function handleLassoSelection(page, pts) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    pts.forEach(p => {
+      minX = Math.min(minX, p.x);
+      minY = Math.min(minY, p.y);
+      maxX = Math.max(maxX, p.x);
+      maxY = Math.max(maxY, p.y);
+    });
+
+    const blocks = page.querySelectorAll('.canvas-block');
+    let selected = null;
+    blocks.forEach(blk => {
+      const rect = blk.getBoundingClientRect();
+      const pageRect = page.getBoundingClientRect();
+      const blkCenterX = (rect.left + rect.width / 2) - pageRect.left;
+      const blkCenterY = (rect.top + rect.height / 2) - pageRect.top;
+
+      if (blkCenterX >= minX && blkCenterX <= maxX && blkCenterY >= minY && blkCenterY <= maxY) {
+        selected = blk;
+      }
+    });
+
+    if (selected) {
+      selectElement(selected);
+      showToast('Elemento seleccionado con el lazo');
+    } else {
+      showToast('Lazo completado');
+    }
+  }
+
+  // ══════════════════════════════════════════════════════════════════
+  // 21. GEMINI IA INTEGRATION (ANÁLISIS Y COHERENCIA ESTRICTA)
+  // ══════════════════════════════════════════════════════════════════
+  async function callGeminiAnalyze(text, mode = 'coherence', customPrompt = '') {
+    const trimmed = (text || '').trim();
+    if (!trimmed) {
+      throw new Error('Por favor proporciona un texto para analizar');
+    }
+
+    const response = await fetch('/api/gemini/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text: trimmed,
+        mode: mode,
+        customPrompt: customPrompt
+      })
+    });
+
+    const data = await response.json();
+    if (!response.ok || data.error) {
+      throw new Error(data.error || 'Error al comunicarse con la API de Gemini');
+    }
+
+    return data.text;
+  }
+
+  // Handler: "Analizar con Gemini IA" from tab-paste
+  if (pasteGeminiAnalyzeBtn) {
+    pasteGeminiAnalyzeBtn.addEventListener('click', async () => {
+      const rawText = rawTextInput ? rawTextInput.value.trim() : '';
+      if (!rawText) {
+        showToast('Pega o escribe algún apunte en el área de texto primero');
+        if (rawTextInput) rawTextInput.focus();
+        return;
+      }
+
+      pasteGeminiAnalyzeBtn.disabled = true;
+      pasteGeminiAnalyzeBtn.classList.add('opacity-75', 'cursor-wait');
+      showToast('✨ Gemini 3.8 Flash analizando coherencia (sin inventar datos)...');
+
+      try {
+        const coherentNoteText = await callGeminiAnalyze(rawText, 'coherence');
+        transformRawTextToNote(coherentNoteText);
+        showToast('✨ Apunte maquetado con máxima coherencia por Gemini');
+
+        if (rawTextInput) {
+          rawTextInput.value = coherentNoteText;
+        }
+      } catch (err) {
+        console.error('Gemini error:', err);
+        showToast(`Error Gemini: ${err.message}`);
+      } finally {
+        pasteGeminiAnalyzeBtn.disabled = false;
+        pasteGeminiAnalyzeBtn.classList.remove('opacity-75', 'cursor-wait');
+      }
+    });
+  }
+
+  // Handler: "Analizar y Maquetar en A4" from tab-gemini
+  if (geminiAnalyzeAndRenderBtn) {
+    geminiAnalyzeAndRenderBtn.addEventListener('click', async () => {
+      const text = geminiRawInput ? geminiRawInput.value.trim() : '';
+      if (!text) {
+        showToast('Pega texto en el campo de Gemini antes de analizar');
+        if (geminiRawInput) geminiRawInput.focus();
+        return;
+      }
+
+      geminiAnalyzeAndRenderBtn.disabled = true;
+      geminiAnalyzeAndRenderBtn.classList.add('opacity-75', 'cursor-wait');
+      showToast('✨ Analizando y maquetando con Gemini 3.8 Flash...');
+
+      try {
+        const structuredText = await callGeminiAnalyze(text, 'coherence');
+        transformRawTextToNote(structuredText);
+        showToast('✨ Apunte A4 generado con coherencia por Gemini');
+
+        if (geminiRawInput) {
+          geminiRawInput.value = structuredText;
+        }
+      } catch (err) {
+        console.error('Gemini error:', err);
+        showToast(`Error Gemini: ${err.message}`);
+      } finally {
+        geminiAnalyzeAndRenderBtn.disabled = false;
+        geminiAnalyzeAndRenderBtn.classList.remove('opacity-75', 'cursor-wait');
+      }
+    });
+  }
+
+  // Handler: "Dar Coherencia al Texto" from tab-gemini
+  if (geminiCoherenceTextBtn) {
+    geminiCoherenceTextBtn.addEventListener('click', async () => {
+      const text = geminiRawInput ? geminiRawInput.value.trim() : '';
+      if (!text) {
+        showToast('Escribe o pega texto en el campo antes de ordenar');
+        if (geminiRawInput) geminiRawInput.focus();
+        return;
+      }
+
+      geminiCoherenceTextBtn.disabled = true;
+      geminiCoherenceTextBtn.classList.add('opacity-75', 'cursor-wait');
+      showToast('✨ Ordenando texto y dando coherencia con Gemini...');
+
+      try {
+        const structuredText = await callGeminiAnalyze(text, 'coherence');
+        if (geminiRawInput) {
+          geminiRawInput.value = structuredText;
+        }
+        showToast('✨ Texto ordenado con máxima coherencia (cero inventos)');
+      } catch (err) {
+        console.error('Gemini error:', err);
+        showToast(`Error Gemini: ${err.message}`);
+      } finally {
+        geminiCoherenceTextBtn.disabled = false;
+        geminiCoherenceTextBtn.classList.remove('opacity-75', 'cursor-wait');
+      }
+    });
+  }
+
+  // Handler: "Insertar como Tarjeta en Apunte" from tab-gemini
+  if (geminiInsertAsBlockBtn) {
+    geminiInsertAsBlockBtn.addEventListener('click', async () => {
+      const text = geminiRawInput ? geminiRawInput.value.trim() : '';
+      if (!text) {
+        showToast('Escribe o pega texto en el campo primero');
+        if (geminiRawInput) geminiRawInput.focus();
+        return;
+      }
+
+      const subarea = getCurrentPageSubarea();
+      if (!subarea) {
+        showToast('No se encontró página activa');
+        return;
+      }
+
+      geminiInsertAsBlockBtn.disabled = true;
+      geminiInsertAsBlockBtn.classList.add('opacity-75', 'cursor-wait');
+      showToast('✨ Dando coherencia e insertando tarjeta...');
+
+      try {
+        const coherentBlockText = await callGeminiAnalyze(text, 'single_block');
+        
+        recordHistoryState();
+        const card = document.createElement('div');
+        card.className = 'canvas-block p-3.5 bg-surface-bright/95 border-2 border-primary/40 rounded-2xl shadow-sm my-2';
+        
+        // Convert any bolding or bullet points
+        let formatted = coherentBlockText
+          .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-primary font-bold">$1</strong>')
+          .replace(/^\*\s+(.+)$/gm, '<li class="list-disc ml-4">$1</li>')
+          .replace(/\n\n/g, '</p><p class="mt-2 outline-none font-patrick text-base leading-relaxed" contenteditable="true">');
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-bold text-primary mb-1.5 pb-1 border-b border-primary/20">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">psychology</span> NOTA COHERENTE</span>
+            <span class="text-[10px] text-primary/70 font-mono">Gemini 3.8</span>
+          </div>
+          <div class="font-patrick text-base leading-relaxed outline-none text-slate-800" contenteditable="true">
+            <p>${formatted}</p>
+          </div>
+        `;
+
+        attachBlockEvents(card);
+        subarea.appendChild(card);
+        selectElement(card);
+        showToast('✨ Tarjeta con coherencia añadida al apunte');
+        saveToLocalStorage();
+      } catch (err) {
+        console.error('Gemini error:', err);
+        showToast(`Error Gemini: ${err.message}`);
+      } finally {
+        geminiInsertAsBlockBtn.disabled = false;
+        geminiInsertAsBlockBtn.classList.remove('opacity-75', 'cursor-wait');
+      }
+    });
+  }
+
+  // Handler: "Coherencia IA" on selected block in Context Bar
+  if (ctxGeminiBtn) {
+    ctxGeminiBtn.addEventListener('click', async () => {
+      if (!currentSelectedElement) {
+        showToast('Selecciona un bloque primero para dar coherencia');
+        return;
+      }
+
+      const textEl = currentSelectedElement.querySelector('p, div[contenteditable], span, h1, h2, h3, h4') || currentSelectedElement;
+      const currentText = textEl.innerText.trim();
+
+      if (!currentText || currentText.length < 5) {
+        showToast('El bloque seleccionado no contiene suficiente texto');
+        return;
+      }
+
+      ctxGeminiBtn.disabled = true;
+      ctxGeminiBtn.classList.add('opacity-75', 'cursor-wait');
+      showToast('✨ Analizando y mejorando coherencia del bloque...');
+
+      try {
+        const coherent = await callGeminiAnalyze(currentText, 'single_block');
+        recordHistoryState();
+
+        const formatted = coherent
+          .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold">$1</strong>')
+          .replace(/\n/g, '<br>');
+
+        textEl.innerHTML = formatted;
+        showToast('✨ Coherencia aplicada al bloque');
+        saveToLocalStorage();
+      } catch (err) {
+        console.error('Gemini error:', err);
+        showToast(`Error Gemini: ${err.message}`);
+      } finally {
+        ctxGeminiBtn.disabled = false;
+        ctxGeminiBtn.classList.remove('opacity-75', 'cursor-wait');
+      }
+    });
+  }
+
+  // Load sample in tab-gemini
+  if (geminiLoadSampleBtn) {
+    geminiLoadSampleBtn.addEventListener('click', () => {
+      if (geminiRawInput) {
+        geminiRawInput.value = `Fotosíntesis en plantas terrestres y acuáticas
+proceso quimico que transforma la luz del sol en energia para la celula vegetal.
+Tiene 2 fases: fase luminosa o dependiente de luz y fase oscura o ciclo de calvin.
+Ocurre en los cloroplastos, especificamente en los tilacoides ocurre la fase luminosa y en el estroma la fase oscura.
+Reactivos necesarios: agua H2O tomada por las raices, dioxido de carbono CO2 absorbido por estomas y fotones de luz.
+Productos que libera: oxigeno O2 que va a la atmosfera y moleculas de glucosa C6H12O6 que alimentan a la planta.
+Pigmentos clave: clorofila a y b, carotenoides. Sin la fotosintesis no habria atmosfera oxigenada ni vida animal en la tierra.`;
+        showToast('Borrador de ejemplo cargado en Gemini');
+      }
+    });
+  }
+
+  if (geminiClearInputBtn) {
+    geminiClearInputBtn.addEventListener('click', () => {
+      if (geminiRawInput) {
+        geminiRawInput.value = '';
+        geminiRawInput.focus();
+        showToast('Texto limpiado');
+      }
+    });
+  }
+
+  // ══════════════════════════════════════════════════════════════════
+  // 18. GOODNOTES MOBILE NAVIGATION & DOCK ENGINE
+  // ══════════════════════════════════════════════════════════════════
+  function initGoodNotesMobileBar() {
+    const gnMobMenuBtn = document.getElementById('gnMobMenuBtn');
+    const gnMobDrawToggleBtn = document.getElementById('gnMobDrawToggleBtn');
+    const gnMobColorBtn = document.getElementById('gnMobColorBtn');
+    const gnMobColorPopover = document.getElementById('gnMobColorPopover');
+    const gnMobUndoBtn = document.getElementById('gnMobUndoBtn');
+    const gnMobPagesBtn = document.getElementById('gnMobPagesBtn');
+    const gnMobFitBtn = document.getElementById('gnMobFitBtn');
+    const mobToolBtns = document.querySelectorAll('.gn-mob-tool-btn');
+    const mobSwatches = document.querySelectorAll('.gn-mob-swatch');
+
+    // 1. Menu Canva / Drawer
+    if (gnMobMenuBtn) {
+      gnMobMenuBtn.addEventListener('click', () => {
+        if (canvaDrawer.classList.contains('closed')) {
+          canvaDrawer.classList.remove('closed');
+          if (drawerBackdrop) drawerBackdrop.classList.remove('hidden');
+        } else {
+          canvaDrawer.classList.add('closed');
+          if (drawerBackdrop) drawerBackdrop.classList.add('hidden');
+        }
+      });
+    }
+
+    // 2. Master Draw Toggle
+    if (gnMobDrawToggleBtn) {
+      gnMobDrawToggleBtn.addEventListener('click', () => {
+        setDrawingMode(!isDrawingMode);
+      });
+    }
+
+    // 3. Tool Pickers
+    mobToolBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tool = btn.getAttribute('data-tool');
+        if (tool) {
+          if (!isDrawingMode) setDrawingMode(true);
+          setDrawTool(tool);
+          mobToolBtns.forEach(b => {
+            if (b === btn) {
+              b.classList.add('active', 'bg-blue-600', 'text-white');
+              b.classList.remove('hover:bg-white/10');
+            } else {
+              b.classList.remove('active', 'bg-blue-600', 'text-white');
+              b.classList.add('hover:bg-white/10');
+            }
+          });
+        }
+      });
+    });
+
+    // 4. Color Swatches Popover
+    if (gnMobColorBtn) {
+      gnMobColorBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (gnMobColorPopover) {
+          gnMobColorPopover.classList.toggle('hidden');
+        }
+      });
+    }
+
+    mobSwatches.forEach(swatch => {
+      swatch.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const color = swatch.getAttribute('data-color');
+        if (color) {
+          setDrawColor(color);
+          const circle = document.getElementById('gnMobColorCircle');
+          if (circle) circle.style.backgroundColor = color;
+          if (gnMobColorPopover) gnMobColorPopover.classList.add('hidden');
+          showToast(`Color seleccionado: ${color}`);
+        }
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (gnMobColorPopover && !gnMobColorPopover.contains(e.target) && e.target !== gnMobColorBtn) {
+        gnMobColorPopover.classList.add('hidden');
+      }
+    });
+
+    // 5. Undo Button
+    if (gnMobUndoBtn) {
+      gnMobUndoBtn.addEventListener('click', () => {
+        if (isDrawingMode) {
+          undoDrawingStroke();
+        } else {
+          undo();
+        }
+      });
+    }
+
+    // 6. Pages Button
+    if (gnMobPagesBtn) {
+      gnMobPagesBtn.addEventListener('click', () => {
+        addNewPage();
+        updatePageIndicators();
+      });
+    }
+
+    // 7. Auto-Fit Screen
+    if (gnMobFitBtn) {
+      gnMobFitBtn.addEventListener('click', () => {
+        isAutoFitActive = true;
+        autoFitSheet(true);
+      });
+    }
+
+    updatePageIndicators();
+  }
+
+  // ══════════════════════════════════════════════════════════════════
   // 19. INITIAL BOOTSTRAP (CLEAN BLANK SHEET STARTUP)
   // ══════════════════════════════════════════════════════════════════
   initCanvaDock();
   populateDrawerContent();
   applyGridMode(currentGridMode);
+  initGoodNotesMobileBar();
 
   // Start with a clean blank A4 canvas (no default preloaded text)
   pagesContainer.innerHTML = '';

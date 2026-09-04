@@ -1,0 +1,16 @@
+{
+  "name": "apuntes-jonsu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "lint": "node -c server.js && node -c app.js",
+    "build": "echo 'Build complete'",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.21.0",
+    "express": "^4.21.2"
+  }
+}

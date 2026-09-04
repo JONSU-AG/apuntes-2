@@ -91,6 +91,86 @@ body {
   min-width: 0 !important;
   border-right: none !important;
   padding: 0 !important;
+  visibility: hidden !important;
+}
+
+/* No-scrollbar utility for mobile horizontal tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (max-width: 1024px) {
+  #canvaDrawer {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 72px !important;
+    z-index: 45 !important;
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.22) !important;
+    max-width: calc(100vw - 80px) !important;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.2s ease !important;
+  }
+  #canvaDrawer.closed {
+    transform: translateX(-120%) !important;
+    width: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #canvaDrawer {
+    left: 0 !important;
+    max-width: 90vw !important;
+    z-index: 50 !important;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.45) !important;
+  }
+  
+  /* GoodNotes Mobile Touch Optimizations */
+  #canvasViewport {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    padding-bottom: max(5.5rem, calc(4.5rem + env(safe-area-inset-bottom, 16px))) !important;
+  }
+
+  .a4-page-sheet {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  /* Ensure touch targets on mobile satisfy min 44px where applicable */
+  .goodnotes-touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ─── MINI FLOATING TOOLBARS (EDICIÓN CHIQUITA & RESALTADOR) ─── */
+#miniElementToolbar,
+#floatingTextFormatBar {
+  animation: miniToolbarPop 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes miniToolbarPop {
+  0% { opacity: 0; transform: scale(0.92) translateY(4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.mini-el-color-btn,
+.ft-highlight-btn,
+.ft-color-btn {
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mini-el-color-btn:active,
+.ft-highlight-btn:active,
+.ft-color-btn:active {
+  transform: scale(0.9);
 }
 
 .add-element-btn {
@@ -926,9 +1006,9 @@ mark,
 /* ─── LITERATURE LAYOUT IMAGE SLOTS ─── */
 .literature-image-slot {
   border: 1.5px dashed rgba(0,0,0,0.22);
-  background-color: rgba(255,255,255,0.5);
+  background-color: rgba(255,255,255,0.65);
   border-radius: 12px;
-  padding: 6px;
+  padding: 6px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -936,30 +1016,61 @@ mark,
   text-align: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  min-height: 85px;
+  min-height: 56px;
+  position: relative;
 }
 
 .literature-image-slot:hover {
   border-color: #4e6148;
-  background-color: rgba(255,255,255,0.9);
+  background-color: rgba(255,255,255,0.95);
 }
 
 .literature-image-slot img {
-  max-height: 75px;
+  max-height: 110px;
   width: auto;
   object-fit: contain;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-/* ─── EXACT STANDARD A4 DIMENSIONS ─── */
+.lit-img-remove-btn {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ─── SUMMARY / SYNTHESIS CARD ─── */
+.summary-highlight-card {
+  width: 100% !important;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-top: 8px !important;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+}
+.style-direct-grid .summary-highlight-card {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px dashed rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+/* ─── EXACT STANDARD A4 DIMENSIONS & RESPONSIVE WRAPPER ─── */
 #canvasPane {
   overflow: auto !important;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  min-width: 0;
-  width: 100%;
+  scroll-behavior: smooth;
+}
+
+#pagesContainerWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0 auto;
+  transition: width 0.15s ease-out, height 0.15s ease-out;
+  position: relative;
+  max-width: 100%;
 }
 
 #pagesContainer {
@@ -1200,13 +1311,136 @@ mark,
   box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.06);
 }
 
-#drawingCanvas {
+#drawingCanvas,
+.page-drawing-canvas {
   touch-action: none;
 }
 
-.drawing-mode-active #drawingCanvas {
+.drawing-mode-active #drawingCanvas,
+.drawing-mode-active .page-drawing-canvas {
   pointer-events: auto !important;
-  cursor: crosshair;
+  cursor: crosshair !important;
+}
+
+.drawing-mode-active.tool-eraser #drawingCanvas,
+.drawing-mode-active.tool-eraser .page-drawing-canvas {
+  cursor: cell !important;
+}
+
+.drawing-mode-active.tool-lasso #drawingCanvas,
+.drawing-mode-active.tool-lasso .page-drawing-canvas {
+  cursor: crosshair !important;
+}
+
+.drawing-mode-active.tool-ai-write #drawingCanvas,
+.drawing-mode-active.tool-ai-write .page-drawing-canvas {
+  cursor: text !important;
+}
+
+.drawing-mode-active .canvas-block {
+  pointer-events: none !important;
+}
+
+.drawing-mode-active .block-drag-bar,
+.drawing-mode-active .block-resize-handle,
+.drawing-mode-active .block-delete-btn {
+  display: none !important;
+}
+
+/* GoodNotes Inking Bar Controls */
+.top-ink-tool.active {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+}
+.top-ink-tool[data-tool="ai-write"].active {
+  background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.4);
+}
+
+.top-stroke-preset.active {
+  background: #ffffff !important;
+  color: #2563eb !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* GoodNotes Washi Tapes */
+.washi-tape-strip {
+  position: relative;
+  display: inline-block;
+  padding: 6px 18px;
+  opacity: 0.88;
+  font-family: inherit;
+  font-weight: 700;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+  transform: rotate(-1.5deg);
+  border-left: 2px dashed rgba(0,0,0,0.15);
+  border-right: 2px dashed rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+.washi-tape-strip:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+.washi-pink-grid {
+  background-color: #fce7f3;
+  background-image: linear-gradient(#f472b6 1px, transparent 1px), linear-gradient(90deg, #f472b6 1px, transparent 1px);
+  background-size: 8px 8px;
+  color: #831843;
+}
+.washi-mint-dots {
+  background-color: #d1fae5;
+  background-image: radial-gradient(#10b981 1.2px, transparent 1.2px);
+  background-size: 8px 8px;
+  color: #064e3b;
+}
+.washi-yellow-stripes {
+  background: repeating-linear-gradient(45deg, #fef08a, #fef08a 8px, #fde047 8px, #fde047 16px);
+  color: #713f12;
+}
+.washi-lavender {
+  background-color: #f3e8ff;
+  border-top: 1px solid #d8b4fe;
+  border-bottom: 1px solid #d8b4fe;
+  color: #581c87;
+}
+
+/* GoodNotes Study Stickers */
+.study-sticker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+.study-sticker-important {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1.5px solid #f87171;
+}
+.study-sticker-exam {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1.5px solid #fbbf24;
+}
+.study-sticker-review {
+  background: #e0e7ff;
+  color: #3730a3;
+  border: 1.5px solid #818cf8;
+}
+
+/* AI Handwriting Banner */
+#aiWritingPromptBanner {
+  animation: aiBannerPulse 2.5s infinite alternate ease-in-out;
+}
+@keyframes aiBannerPulse {
+  0% { box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35); }
+  100% { box-shadow: 0 4px 22px rgba(245, 158, 11, 0.65); }
 }
 
 /* ══════════════════════════════════════════════════════════════════ */
@@ -1561,7 +1795,10 @@ mark,
   .block-delete-btn, 
   #toast, 
   .page-print-guide, 
-  #floatingTextToolbar {
+  #floatingTextToolbar,
+  #miniElementToolbar,
+  #floatingTextFormatBar,
+  #drawerBackdrop {
     display: none !important;
   }
   #canvasPane {

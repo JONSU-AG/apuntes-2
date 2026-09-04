@@ -1,0 +1,6 @@
+{
+  "name": "Apuntes Jonsu",
+  "description": "Canva & GoodNotes Studio A4 — Cuadernos y apuntes de estudio digitales",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
